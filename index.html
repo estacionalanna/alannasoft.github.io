@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AlannaSoft · Soluciones Tecnológicas · Paraguay</title>
+<meta name="description" content="AlannaSoft: apps hechas en Paraguay. Pikivoley (fútvoley paraguayo), Alivia (salud), Uhei Set (DJ virtual en vivo), RogaStay y Estación Alanna Café.">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -324,6 +325,29 @@
     letter-spacing: 0.04em;
   }
 
+  /* PROYECTO DESTACADO (Pikivoley) */
+  .project-card.destacado { grid-column: 1 / -1; }
+  @media (min-width: 641px) { .projects-grid { grid-template-columns: repeat(2, 1fr); } }
+  .destacado-cabecera { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+  .destacado-cabecera .project-name { margin-bottom: 0; }
+  .app-icono { width: 56px; height: 56px; border-radius: 14px; border: 1px solid var(--borde2); flex: none; }
+  .shots {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.8rem;
+    margin: 0 0 1.4rem;
+  }
+  .shots img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+    border: 1px solid var(--borde);
+  }
+  .project-links { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.3rem; }
+  .btn-chico { padding: 0.5rem 1.1rem; font-size: 0.82rem; }
+  .btn-apagado { opacity: 0.55; cursor: default; pointer-events: none; }
+
   /* STACK */
   .stack-grid {
     display: grid;
@@ -388,11 +412,14 @@
   /* MOBILE */
   @media (max-width: 640px) {
     nav { padding: 0.8rem 1.2rem; }
-    .nav-links { gap: 1.1rem; }
+    .nav-links { gap: 0.8rem; }
+    .nav-links a { font-size: 0.72rem; letter-spacing: 0.02em; }
+    .nav-logo-text { font-size: 1rem; }
     .hero { padding: 5rem 1.2rem 3rem; }
     section { padding: 3.5rem 1.2rem; }
     .about-grid { grid-template-columns: 1fr; }
     .contact-box { padding: 2rem 1.2rem; }
+    .shots { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -434,6 +461,7 @@
     </h1>
     <p class="hero-desc">
       Desarrollador autodidacta, con oficina en Arroyos Esteros. Hoy construyo
+      Pikivoley, un juego de fútvoley paraguayo, junto con Alivia, Uhei Set y
       RogaStay, una plataforma de reservas que ya conecta turistas y anfitriones
       reales en Paraguay.
     </p>
@@ -465,9 +493,9 @@
           que veo cada día en mi comunidad.
         </p>
         <p>
-          Hoy trabajo con React Native, Flutter y Firebase, construyendo aplicaciones
-          móviles enfocadas 100% en el mercado paraguayo. RogaStay, mi primer proyecto
-          real, ya conecta anfitriones y turistas en el interior del país.
+          Hoy trabajo con React Native, Flutter, Firebase y Godot (para juegos),
+          construyendo aplicaciones móviles enfocadas en el mercado paraguayo. RogaStay,
+          mi primer proyecto real, ya conecta anfitriones y turistas en el interior del país.
         </p>
       </div>
       <div class="about-stats">
@@ -497,6 +525,70 @@
     <h2 class="section-title">Apps que estoy construyendo</h2>
     <div class="section-sep"></div>
     <div class="projects-grid">
+
+      <div class="project-card destacado">
+        <div class="destacado-cabecera">
+          <img class="app-icono" src="img/pikivoley-icono.png" alt="Ícono de Pikivoley">
+          <div>
+            <div class="project-status status-next">Próximamente en Google Play</div>
+            <div class="project-name">Pikivoley</div>
+          </div>
+        </div>
+        <div class="shots">
+          <img src="img/pikivoley-1.jpg" alt="Partido de fútvoley en la playa de Encarnación" loading="lazy">
+          <img src="img/pikivoley-2.jpg" alt="El Camino: ciudades de Paraguay con estrellas" loading="lazy">
+          <img src="img/pikivoley-3.jpg" alt="Partido de noche en Arroyos y Esteros" loading="lazy">
+        </div>
+        <p class="project-desc">
+          Juego de fútvoley paraguayo para celulares Android. Se juega sin manos: solo con
+          cabeza, pecho y pies. Recorré 21 ciudades de Paraguay, ganá las copas de cada región
+          y desbloqueá a 9 jugadores. Se puede jugar sin conexión.
+        </p>
+        <div class="project-tags">
+          <span class="tag">Godot</span>
+          <span class="tag">GDScript</span>
+          <span class="tag">Android</span>
+          <span class="tag">Juego</span>
+        </div>
+        <div class="project-links">
+          <span class="btn btn-primary btn-chico btn-apagado">Próximamente en Google Play</span>
+          <a class="btn btn-outline btn-chico" href="https://estacionalanna.github.io/pikivoley-privacidad/">Política de privacidad</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon">🌿</div>
+        <div class="project-status status-dev">En desarrollo</div>
+        <div class="project-name">Alivia</div>
+        <p class="project-desc">
+          App de salud para conectar pacientes con profesionales, empezando por psicología.
+          Agendá consultas por mensaje o videollamada; el profesional maneja su agenda,
+          historias y tests desde la misma app.
+        </p>
+        <div class="project-tags">
+          <span class="tag">React Native</span>
+          <span class="tag">Expo</span>
+          <span class="tag">Firebase</span>
+          <span class="tag">Salud</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon">🎧</div>
+        <div class="project-status status-dev">En desarrollo</div>
+        <div class="project-name">Uhei Set</div>
+        <p class="project-desc">
+          DJ virtual para transmisiones en vivo y fiestas: un DJ robot en la playa, pedidos
+          de temas, saludos en directo y gente bailando. Hoy lo uso para hacer lives en
+          TikTok.
+        </p>
+        <div class="project-tags">
+          <span class="tag">App web</span>
+          <span class="tag">TikTok LIVE</span>
+          <span class="tag">Música</span>
+          <span class="tag">IA</span>
+        </div>
+      </div>
 
       <div class="project-card">
         <div class="project-icon">🏡</div>
@@ -532,23 +624,6 @@
         </div>
       </div>
 
-      <div class="project-card">
-        <div class="project-icon">🚜</div>
-        <div class="project-status status-next">Idea futura</div>
-        <div class="project-name">CHEMAQUINA</div>
-        <p class="project-desc">
-          Idea para una app B2B de gestión de maquinaria agrícola. Control de
-          combustible, entregas y operadores. Nace de mi propia experiencia como
-          operador de excavadoras, cosechadoras y tractores.
-        </p>
-        <div class="project-tags">
-          <span class="tag">FlutterFlow</span>
-          <span class="tag">Flutter</span>
-          <span class="tag">Firebase</span>
-          <span class="tag">B2B</span>
-        </div>
-      </div>
-
     </div>
   </section>
 
@@ -561,6 +636,7 @@
       <div class="stack-item"><div class="stack-icon">⚛️</div>React Native</div>
       <div class="stack-item"><div class="stack-icon">📱</div>Expo</div>
       <div class="stack-item"><div class="stack-icon">🐦</div>Flutter</div>
+      <div class="stack-item"><div class="stack-icon">🎮</div>Godot</div>
       <div class="stack-item"><div class="stack-icon">🔥</div>Firebase</div>
       <div class="stack-item"><div class="stack-icon">🗄️</div>Firestore</div>
       <div class="stack-item"><div class="stack-icon">🐙</div>GitHub</div>
