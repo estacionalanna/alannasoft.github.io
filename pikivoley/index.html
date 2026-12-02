@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pikivoley — Fútvoley paraguayo para tu celular</title>
+<meta name="description" content="Pikivoley: el fútvoley paraguayo en tu celular. Sin manos, solo cabeza, pecho y pies. Elegí tu jugador, recorré las ciudades y ganá la copa. Gratis para Android.">
+<meta name="theme-color" content="#0b1a5a">
+<link rel="icon" href="img/icon_512.png">
+
+<!-- Vista previa al compartir el link (WhatsApp, TikTok, Facebook) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pikivoley — Fútvoley paraguayo">
+<meta property="og:description" content="Sin manos: solo cabeza, pecho y pies. Gratis para Android.">
+<meta property="og:image" content="https://estacionalanna.github.io/alannasoft.github.io/pikivoley/img/feature_1024x500.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<style>
+  /* ---------- Colores y base ---------- */
+  :root {
+    --azul: #0b1a5a;        /* azul noche */
+    --azul-2: #14257a;
+    --rojo: #d92b1f;        /* rojo de la bandera */
+    --dorado: #ffd166;
+    --crema: #fff8ec;
+    --texto: #1b2147;
+    --radio: 18px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--texto);
+    background: var(--crema);
+    line-height: 1.6;
+  }
+  img, video { max-width: 100%; display: block; }
+  a { color: inherit; }
+  .caja { width: min(1080px, 92%); margin: 0 auto; }
+  h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); line-height: 1.2; margin-bottom: .6rem; }
+  .sub { color: #4a5078; max-width: 60ch; margin-bottom: 1.8rem; }
+  section { padding: 4rem 0; }
+
+  /* ---------- Portada ---------- */
+  .hero {
+    color: #fff;
+    text-align: center;
+    padding: 3.5rem 0 0;
+    background: linear-gradient(180deg, #14257a 0%, #5b2f8a 45%, #e0553a 85%, #f29a4a 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero img.logo { width: min(620px, 88%); margin: 0 auto 1rem; }
+  .hero .lema { font-size: clamp(1.05rem, 2.6vw, 1.35rem); letter-spacing: .18em; text-transform: uppercase; color: var(--dorado); font-weight: 600; }
+  .hero p.bajada { max-width: 52ch; margin: 1rem auto 1.8rem; font-size: 1.1rem; opacity: .95; }
+  .botones { display: flex; gap: .8rem; justify-content: center; flex-wrap: wrap; }
+  .boton {
+    display: inline-flex; align-items: center; gap: .55rem;
+    padding: .85rem 1.5rem; border-radius: 999px; font-weight: 700;
+    text-decoration: none; border: 2px solid transparent; font-size: 1rem;
+  }
+  .boton.play { background: #fff; color: var(--azul); }
+  .boton.play.apagado { background: rgba(255,255,255,.18); color: #fff; border-color: rgba(255,255,255,.5); cursor: default; }
+  .boton.sec { border-color: rgba(255,255,255,.7); color: #fff; }
+  .boton.sec:hover { background: rgba(255,255,255,.15); }
+  .estado { margin-top: .9rem; font-size: .92rem; opacity: .85; }
+  /* la red de la cancha, como adorno al pie de la portada */
+  .red {
+    margin-top: 3rem; height: 70px;
+    background:
+      linear-gradient(#fff, #fff) top / 100% 8px no-repeat,
+      repeating-linear-gradient(45deg, transparent 0 9px, rgba(255,255,255,.55) 9px 10px),
+      repeating-linear-gradient(-45deg, transparent 0 9px, rgba(255,255,255,.55) 9px 10px),
+      var(--azul);
+    border-bottom: 10px solid var(--azul);
+  }
+
+  /* ---------- Video ---------- */
+  .video-marco {
+    border-radius: var(--radio); overflow: hidden; background: #000;
+    box-shadow: 0 14px 40px rgba(11,26,90,.35);
+  }
+  .video-marco video { width: 100%; aspect-ratio: 16 / 9; }
+
+  /* ---------- Características ---------- */
+  .tarjetas { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+  .tarjeta { background: #fff; border-radius: var(--radio); padding: 1.5rem; box-shadow: 0 6px 20px rgba(11,26,90,.08); }
+  .tarjeta .icono { font-size: 2rem; margin-bottom: .4rem; }
+  .tarjeta h3 { font-size: 1.1rem; margin-bottom: .3rem; }
+  .tarjeta p { color: #4a5078; font-size: .97rem; }
+
+  /* ---------- Capturas ---------- */
+  .oscura { background: var(--azul); color: #fff; }
+  .oscura .sub { color: #c9cff5; }
+  .galeria { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+  .galeria button { border: 0; padding: 0; background: none; cursor: zoom-in; border-radius: 14px; overflow: hidden; }
+  .galeria img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: transform .25s; }
+  .galeria button:hover img { transform: scale(1.04); }
+  .visor { position: fixed; inset: 0; background: rgba(0,0,0,.88); display: none; align-items: center; justify-content: center; z-index: 10; padding: 1rem; cursor: zoom-out; }
+  .visor.abierto { display: flex; }
+  .visor img { max-height: 92vh; border-radius: 10px; }
+
+  /* ---------- Descarga ---------- */
+  .descarga { text-align: center; }
+  .descarga .botones { margin-top: 1.2rem; }
+  .descarga .boton.play { background: var(--azul); color: #fff; }
+  .descarga .boton.play.apagado { background: #dfe2f3; color: #4a5078; border-color: transparent; }
+  .nota { margin-top: .9rem; color: #4a5078; font-size: .95rem; }
+
+  /* ---------- Pie ---------- */
+  footer { background: #070f35; color: #c9cff5; padding: 2rem 0; font-size: .95rem; text-align: center; }
+  footer a { color: #fff; }
+  footer p + p { margin-top: .4rem; }
+
+  @media (max-width: 640px) {
+    section { padding: 3rem 0; }
+    .boton { width: 100%; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= PORTADA ================= -->
+<header class="hero">
+  <div class="caja">
+    <img class="logo" src="img/pikivoley_texto.png" alt="Pikivoley">
+    <p class="lema">Fútvoley paraguayo</p>
+    <p class="bajada">Sin manos: solo cabeza, pecho y pies. Elegí tu jugador, recorré las ciudades de Paraguay y ganá la copa.</p>
+    <div class="botones">
+      <span class="boton play apagado" aria-disabled="true">▶ Próximamente en Google Play</span>
+      <a class="boton sec" href="#video">Ver el video</a>
+    </div>
+    <p class="estado">Juego gratis para Android · en prueba cerrada</p>
+  </div>
+  <div class="red" aria-hidden="true"></div>
+</header>
+
+<!-- ================= VIDEO ================= -->
+<section id="video">
+  <div class="caja">
+    <h2>Mirá cómo arranca</h2>
+    <p class="sub">La intro del juego: una tarde en la playa, un termo de tereré y ganas de jugar.</p>
+    <div class="video-marco">
+      <video controls preload="metadata" playsinline poster="img/portada-video.jpg">
+        <source src="video/intro.mp4" type="video/mp4">
+        Tu navegador no puede mostrar el video.
+      </video>
+    </div>
+  </div>
+</section>
+
+<!-- ================= QUÉ ES ================= -->
+<section style="padding-top:0">
+  <div class="caja">
+    <h2>El fútvoley de siempre, en tu celular</h2>
+    <p class="sub">Pikivoley está hecho en Paraguay, con el humor y los gritos de la cancha.</p>
+    <div class="tarjetas">
+      <div class="tarjeta"><div class="icono">⚽</div><h3>Sin manos</h3><p>Se juega con la cabeza, el pecho y los pies, por encima de la red. Simple de aprender, difícil de dominar.</p></div>
+      <div class="tarjeta"><div class="icono">🗺️</div><h3>Camino de ciudades</h3><p>Salí de tu ciudad, ganá partidos y avanzá hasta la copa.</p></div>
+      <div class="tarjeta"><div class="icono">🧑‍🤝‍🧑</div><h3>Elegí y mejorá tu jugador</h3><p>Elegí con quién jugar y juntá monedas para mejorarlo.</p></div>
+      <div class="tarjeta"><div class="icono">📣</div><h3>Con voz y público</h3><p>Gritos de festejo, público que aplaude y un asador que no falta.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CAPTURAS ================= -->
+<section class="oscura">
+  <div class="caja">
+    <h2>Así se ve</h2>
+    <p class="sub">Tocá una imagen para verla grande.</p>
+    <div class="galeria">
+      <button><img loading="lazy" src="img/1_partido_playa.jpg" alt="Partido en la playa"></button>
+      <button><img loading="lazy" src="img/3_partido_noche.jpg" alt="Partido de noche"></button>
+      <button><img loading="lazy" src="img/2_camino_ciudades.jpg" alt="Camino de ciudades"></button>
+      <button><img loading="lazy" src="img/4_copa_central.jpg" alt="La copa"></button>
+      <button><img loading="lazy" src="img/5_elegir_jugador.jpg" alt="Elegir jugador"></button>
+      <button><img loading="lazy" src="img/8_mejorar_jugador.jpg" alt="Mejorar al jugador"></button>
+      <button><img loading="lazy" src="img/6_ganaste.jpg" alt="Pantalla de victoria"></button>
+      <button><img loading="lazy" src="img/7_inicio.jpg" alt="Pantalla de inicio"></button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DESCARGA ================= -->
+<section class="descarga" id="descargar">
+  <div class="caja">
+    <h2>Jugalo en tu Android</h2>
+    <p class="sub" style="margin-inline:auto">Gratis, con anuncios. Estamos terminando la prueba con jugadores antes de publicarlo para todos.</p>
+    <div class="botones">
+      <span class="boton play apagado" aria-disabled="true">▶ Próximamente en Google Play</span>
+    </div>
+    <p class="nota">Cuando esté publicado, el botón va a llevarte directo a la tienda.</p>
+  </div>
+</section>
+
+<!-- ================= PIE ================= -->
+<footer>
+  <div class="caja">
+    <p>Hecho en Paraguay por <a href="https://estacionalanna.github.io/alannasoft.github.io/">AlannaSoft</a></p>
+    <p><a href="https://estacionalanna.github.io/pikivoley-privacidad/">Política de privacidad</a> · <a href="mailto:alannasoft.py@gmail.com">alannasoft.py@gmail.com</a></p>
+  </div>
+</footer>
+
+<!-- Visor simple: al tocar una captura se ve grande; al tocar de nuevo, se cierra -->
+<div class="visor" id="visor"><img id="visor-img" alt=""></div>
+<script>
+  const visor = document.getElementById('visor');
+  const visorImg = document.getElementById('visor-img');
+  document.querySelectorAll('.galeria img').forEach(function (img) {
+    img.parentElement.addEventListener('click', function () {
+      visorImg.src = img.src;
+      visorImg.alt = img.alt;
+      visor.classList.add('abierto');
+    });
+  });
+  visor.addEventListener('click', function () { visor.classList.remove('abierto'); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') visor.classList.remove('abierto'); });
+</script>
+</body>
+</html>
