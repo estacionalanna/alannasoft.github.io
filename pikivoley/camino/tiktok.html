@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video del camino</title>
+<meta name="claude:search" content="Animación vertical 9:16 del recorrido del juego de fútvoley Pikivoley, pensada para grabar la pantalla y subir a TikTok. Un jugador recorre el camino por las 21 ciudades, las copas de cada región y llega a la final de la Copa Paraguay, con carteles de cuántos partidos ganar en cada etapa. Tiene play, velocidad, elección del jugador y modo limpio para grabar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+<style>
+html,body{height:100%}
+body{display:flex;flex-direction:column;align-items:center;background:#050b1c}
+.limpio .barra,.limpio .mandos{display:none}
+.escenario{position:relative;height:min(calc(100vh - 170px),177.7vw);aspect-ratio:9/16;overflow:hidden;background:var(--bg);margin-top:12px;border-radius:18px;box-shadow:0 10px 50px rgba(0,0,0,.6);cursor:pointer;user-select:none}
+.limpio .escenario{height:min(100vh,177.7vw);margin:0;border-radius:0}
+.cam{position:absolute;left:0;top:0;width:100%;will-change:transform}
+.nodo{position:absolute;transform:translate(-50%,-34px);display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;padding:0;width:150px;text-align:center;pointer-events:none;opacity:.42;transition:opacity .3s}
+.nodo.ok{opacity:1}
+.disco{position:relative;width:64px;height:64px;border-radius:50%;border:4px solid var(--c);background:#000 center/cover;box-shadow:0 6px 16px rgba(0,0,0,.5);transition:transform .3s}
+.nodo.aqui .disco,.nodo.aqui .trofeo{transform:scale(1.25)}
+.disco i{position:absolute;right:-8px;top:-8px;min-width:26px;height:26px;border-radius:13px;background:var(--c);font:15px/26px "Lilita One",sans-serif;font-style:normal;color:#fff;border:2px solid #0a1733}
+.nom{font:17px/1.05 "Lilita One",sans-serif;text-shadow:0 2px 6px #000}
+.gana{display:none}
+.trofeo{width:72px;height:72px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6c2,var(--oro) 45%,var(--oro2));display:grid;place-items:center;box-shadow:0 0 0 4px #0a1733,0 0 24px rgba(255,210,63,.55);transition:transform .3s}
+.trofeo img{width:52px;height:52px}
+.final{width:220px;transform:translate(-50%,-60px)}
+.final .trofeo{width:120px;height:120px}.final .trofeo img{width:90px;height:90px}
+.copa .nom,.final .nom{color:var(--oro)}.final .nom{font-size:28px}
+.seg.ok{stroke:var(--oro);stroke-opacity:1}
+.ficha{position:absolute;width:74px;transform:translate(-50%,-100%);pointer-events:none;filter:drop-shadow(0 6px 6px rgba(0,0,0,.6))}
+.arriba{position:absolute;inset:0 0 auto 0;padding:14px 16px 30px;background:linear-gradient(#050b1cf0,transparent);text-align:center}
+.arriba img{width:58%;margin:0 auto}
+.arriba .reg{font:22px "Lilita One",sans-serif;margin-top:4px;color:var(--oro)}
+.cartel{position:absolute;left:12px;right:12px;bottom:14px;background:rgba(8,18,44,.93);border:2px solid var(--borde);border-radius:20px;padding:12px 14px;display:flex;gap:12px;align-items:center;transition:transform .35s,opacity .35s}
+.cartel.fuera{transform:translateY(130%);opacity:0}
+.cartel img{width:64px;height:72px;object-fit:contain;flex:none}
+.cartel small{display:block;font-weight:800;color:var(--soft);font-size:14px}
+.cartel b{display:block;font:26px/1.05 "Lilita One",sans-serif;font-weight:400}
+.cartel span{display:block;font-weight:800;color:var(--oro);font-size:16px}
+.capa{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:28px;background:radial-gradient(circle at 50% 40%,#1c3a7acc,#050b1cf5);transition:opacity .5s}
+.capa.oculta{opacity:0;pointer-events:none}
+.capa h1{font-size:44px}.capa p{font-size:18px;font-weight:800;margin:10px 0 0}
+.capa .grande{width:62%;max-width:260px;margin:18px auto;filter:drop-shadow(0 0 30px rgba(255,210,63,.6))}
+.capa .oro{color:var(--oro)}
+.mandos{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:12px 16px 18px;max-width:640px}
+.mandos button,.mandos select{min-height:44px;border-radius:999px;border:2px solid var(--borde);background:var(--bg2);color:var(--ink);font:800 16px "Nunito",sans-serif;padding:6px 16px}
+.mandos .prin{background:var(--oro);color:#1b1400;border-color:var(--oro)}
+.mandos p{width:100%;text-align:center;margin:4px 0 0;color:var(--soft);font-size:14px}
+</style>
+</head>
+<body>
+<header class="barra" style="width:100%"><div class="ancho">
+  <img src="img/logo.webp" alt="Pikivoley" width="168" height="34">
+  <nav><a href="index.html">Mapa</a><a href="personajes.html">Jugadores y ciudades</a><a href="tiktok.html" aria-current="page">Video</a></nav>
+</div></header>
+
+<div class="escenario" id="esc" aria-label="Animación del camino a la Copa Paraguay">
+  <div class="cam" id="cam"><div id="mapa" style="position:relative"></div><img class="ficha" id="ficha" alt=""></div>
+  <div class="arriba"><img src="img/logo.webp" alt="Pikivoley"><div class="reg" id="reg">Camino a la Copa Paraguay</div></div>
+  <div class="cartel fuera" id="cartel"><img id="cimg" alt=""><div><small id="c1"></small><b id="c2"></b><span id="c3"></span></div></div>
+  <div class="capa" id="intro"><div><img src="img/logo.webp" alt="Pikivoley" style="width:80%;margin:0 auto 16px"><h1>¿Llegás a la Copa Paraguay?</h1>
+    <p>21 ciudades · 5 copas de región · 1 gran final</p><p class="oro" id="toca">Tocá para empezar</p></div></div>
+  <div class="capa oculta" id="outro"><div><h1 class="oro">Copa Paraguay</h1><img class="grande" src="img/pelotas/paraguay.svg" alt="Pelota Dorada">
+    <p>Final en el Polideportivo</p><p>Mínimo <span class="oro" id="min">81</span> victorias para ser campeón</p><h1 style="margin-top:18px;font-size:34px">¿Te animás?</h1></div></div>
+</div>
+
+<div class="mandos">
+  <button class="prin" id="play">Empezar</button>
+  <button id="reini">Reiniciar</button>
+  <select id="vel" aria-label="Velocidad"><option value="0.75">Lento</option><option value="1" selected>Normal</option><option value="1.4">Rápido</option></select>
+  <select id="jug" aria-label="Jugador que recorre el camino"></select>
+  <button id="limpio">Modo grabar</button>
+  <p>Modo grabar esconde todo menos el video. Tocá el video para empezar o pausar, y Esc o tocarlo al final para volver.</p>
+</div>
+
+<script src="datos.js"></script>
+<script src="comun.js"></script>
+<script>
+{
+  const Pk = window.Piki, P = Pk.P, esc = Pk.esc;
+  const $ = id => document.getElementById(id);
+  const escena = $('esc'), cam = $('cam'), ficha = $('ficha');
+  let mapa, actos = [], total = 0, t = 0, corriendo = false, ultimo = 0, vel = 1;
+
+  // Elegir jugador (el que recorre el camino)
+  $('jug').innerHTML = P.jugadores.map(j => `<option value="${esc(j.id)}">${esc(j.apodo)}</option>`).join('');
+  function poseFicha(id) { const j = Pk.J[id]; return j.poses.includes('correr') ? 'correr' : j.poses.includes('caminar') ? 'caminar' : 'festejo'; }
+  function ponerFicha() { const id = $('jug').value; ficha.src = Pk.imgJugador(id, poseFicha(id)); }
+  $('jug').addEventListener('change', ponerFicha); ponerFicha();
+
+  // Arma el mapa y la lista de "actos" con su duración (en segundos)
+  function armar() {
+    const w = escena.clientWidth;
+    mapa = Pk.dibujarMapa($('mapa'), w, { fila: Math.round(w * 0.3), arriba: 140 });
+    $('min').textContent = P.orden.length * Pk.victorias(2) + P.torneos.length * 3;
+    const segEls = [...$('mapa').querySelectorAll('.seg')];
+    actos = [{ tipo: 'intro', dur: 2.4 }];
+    let seg = 0, regAnt = '';
+    mapa.nodos.forEach((n, i) => {
+      const e = n.e;
+      if (e.tipo === 'copa') { actos.push({ tipo: 'copa', i, dur: 2.0 }); return; }
+      if (i > 0) actos.push({ tipo: 'viaja', i, seg: segEls[seg], si: seg++, dur: 0.85 });
+      if (e.tipo === 'final') { actos.push({ tipo: 'final', i, dur: 2.6 }, { tipo: 'outro', i, dur: 4.5 }); return; }
+      const nueva = e.region !== regAnt; regAnt = e.region;
+      actos.push({ tipo: 'ciudad', i, nueva, dur: nueva ? 1.4 : 0.75 });
+    });
+    total = 0; actos.forEach(a => { a.t0 = total; total += a.dur; });
+  }
+
+  const suave = p => p < .5 ? 2 * p * p : 1 - ((-2 * p + 2) ** 2) / 2;
+  let cartelKey = '';
+  function cartel(key, img, a, b, c) {
+    if (key === cartelKey) return; cartelKey = key;
+    const el = $('cartel');
+    if (!key) { el.classList.add('fuera'); return; }
+    $('cimg').src = img; $('c1').textContent = a; $('c2').textContent = b; $('c3').textContent = c;
+    el.classList.remove('fuera');
+  }
+
+  // Dibuja el momento t (todo sale de t, así reiniciar o pausar es fácil)
+  function pintar() {
+    const k = Math.max(0, actos.findIndex(a => t < a.t0 + a.dur)), a = actos[k] || actos[actos.length - 1];
+    const p = Math.min(1, (t - a.t0) / a.dur);
+    let x, y, aqui = a.i ?? 0;
+    const nodo = mapa.nodos;
+    if (a.tipo === 'viaja') {
+      const L = a.seg.getTotalLength(), pt = a.seg.getPointAtLength(L * suave(p)); x = pt.x; y = pt.y;
+      aqui = -1;
+    } else {
+      let j = a.tipo === 'copa' ? a.i - 1 : (a.i || 0);
+      x = nodo[j].x; y = nodo[j].y;
+    }
+    ficha.style.left = x + 'px'; ficha.style.top = (y - 30 + (a.tipo === 'viaja' ? -Math.abs(Math.sin(p * Math.PI * 3)) * 10 : 0)) + 'px';
+    // Cámara: sigue a la ficha (o a la copa)
+    let foco = y; if (a.tipo === 'copa') foco = y + (nodo[a.i].y - y) * suave(Math.min(1, p * 2));
+    const H = escena.clientHeight;
+    const cy = Math.max(0, Math.min(mapa.alto - H, foco - H * 0.5));
+    cam.style.transform = `translateY(${-cy}px)`;
+    // Nodos alcanzados y tramos recorridos
+    const hasta = a.tipo === 'viaja' ? a.i - 1 : a.i ?? -1;
+    nodo.forEach((n, i) => { n.el.classList.toggle('ok', i <= hasta || (a.tipo === 'intro' && i === 0)); n.el.classList.toggle('aqui', i === aqui && a.tipo !== 'intro'); });
+    const hechos = a.si !== undefined ? a.si : segsHasta(hasta);
+    $('mapa').querySelectorAll('.seg').forEach((sg, i) => sg.classList.toggle('ok', i < hechos));
+    // Textos
+    const e = nodo[Math.max(0, a.tipo === 'viaja' ? a.i - 1 : (a.i || 0))].e;
+    if (e.region) $('reg').textContent = 'Región ' + Pk.R[e.region].nombre;
+    else $('reg').textContent = 'La gran final';
+    if (a.tipo === 'ciudad') {
+      const c = Pk.C[e.id];
+      cartel(e.id, c.rival ? Pk.imgJugador(c.rival) : Pk.imgPelotaCiudad(e.id), `Ciudad ${Pk.lugar(e.id)} de ${P.orden.length}`, c.nombre,
+        `Ganá ${Pk.victorias(2)} a ${Pk.victorias(0)} partidos${c.rival ? ' contra ' + Pk.J[c.rival].apodo : ''}`);
+    } else if (a.tipo === 'copa') {
+      const tt = Pk.T[e.id];
+      cartel(e.id, Pk.imgPelotaCopa(e.id), `Se abre al conquistar ${Pk.R[tt.region].nombre}`, tt.nombre, '3 partidos seguidos: cuartos, semi y final');
+    } else if (a.tipo === 'final') {
+      cartel('final', 'img/pelotas/paraguay.svg', 'Con las 5 copas de región', 'Copa Paraguay', Pk.rondas(e.id).map(r => r.rival ? Pk.J[r.rival].apodo : '').filter(Boolean).join(', ') + ' te esperan');
+    } else if (a.tipo === 'outro' || a.tipo === 'intro') cartel('', '', '', '', '');
+    $('intro').classList.toggle('oculta', !(a.tipo === 'intro' && p < .85));
+    $('outro').classList.toggle('oculta', a.tipo !== 'outro');
+  }
+  // Cuántos tramos del camino quedan antes del nodo i
+  function segsHasta(i) { let s = 0; for (let k = 1; k <= i; k++) if (mapa.nodos[k].e.tipo !== 'copa') s++; return s; }
+
+  function cuadro(ahora) {
+    if (!corriendo) return;
+    t += Math.min(0.1, (ahora - ultimo) / 1000) * vel; ultimo = ahora;
+    if (t >= total) { t = total - 0.001; corriendo = false; botones(); }
+    pintar();
+    if (corriendo) requestAnimationFrame(cuadro);
+  }
+  function play() { if (t >= total - 0.01) t = 0; corriendo = true; ultimo = performance.now(); botones(); requestAnimationFrame(cuadro); }
+  function pausa() { corriendo = false; botones(); }
+  function botones() { $('play').textContent = corriendo ? 'Pausa' : (t > 0 && t < total - 0.01 ? 'Seguir' : 'Empezar'); $('toca').textContent = 'Tocá para empezar'; }
+
+  $('play').addEventListener('click', () => corriendo ? pausa() : play());
+  $('reini').addEventListener('click', () => { t = 0; corriendo = false; botones(); pintar(); });
+  $('vel').addEventListener('change', e => vel = +e.target.value);
+  $('limpio').addEventListener('click', () => {
+    document.body.classList.add('limpio'); t = 0; corriendo = false; botones();
+    try { document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {}); } catch (e) {}
+  });
+  escena.addEventListener('click', () => {
+    const limpio = document.body.classList.contains('limpio');
+    if (limpio && !corriendo && t >= total - 0.01) { document.body.classList.remove('limpio'); try { document.fullscreenElement && document.exitFullscreen(); } catch (e) {} return; }
+    corriendo ? pausa() : play();
+  });
+  addEventListener('keydown', e => { if (e.key === 'Escape') document.body.classList.remove('limpio'); if (e.key === ' ' && e.target === document.body) { e.preventDefault(); corriendo ? pausa() : play(); } });
+
+  const ro = new ResizeObserver(() => { const tt = t; armar(); t = Math.min(tt, total - 0.001); cartelKey = '-'; pintar(); });
+  ro.observe(escena);
+  armar(); pintar();
+}
+</script>
+</body>
+</html>

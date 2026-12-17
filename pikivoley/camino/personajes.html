@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jugadores y ciudades</title>
+<meta name="claude:search" content="Fichas de los once jugadores del juego de fútvoley Pikivoley, con su dibujo, su ciudad, cómo se consiguen y sus poses, y las ciudades sedes del juego con la foto de cada cancha, su región, su rival local y su pelota. Se filtran las ciudades por región y se toca cada ficha para ver más.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+<style>
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+.intro p{font-size:17px;max-width:60ch}
+.desfile{display:flex;align-items:flex-end;justify-content:center;height:clamp(180px,26vw,300px)}
+.desfile img{height:100%;width:auto;margin-inline:-3%}
+.desfile img:nth-child(even){height:86%}
+.grilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;margin-top:20px}
+.ficha{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--borde);border-radius:20px;padding:12px 12px 14px;text-align:left;display:flex;flex-direction:column;gap:4px}
+.ficha .pic{height:170px;display:flex;align-items:flex-end;justify-content:center;background:radial-gradient(circle at 50% 75%,rgba(255,210,63,.22),transparent 65%)}
+.ficha .pic img{max-height:100%;width:auto}
+.ficha b{font:26px/1.05 "Lilita One",sans-serif;font-weight:400}
+.ficha small{color:var(--soft);font-size:14px}
+.ficha .como{font-size:14px;font-weight:800;color:var(--oro)}
+.ciudades{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:16px}
+.ciu{position:relative;border:0;padding:0;border-radius:18px;overflow:hidden;background:#000;text-align:left;aspect-ratio:16/10}
+.ciu img.f{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ciu .txt{position:absolute;inset:auto 0 0 0;padding:34px 12px 10px;background:linear-gradient(transparent,rgba(5,10,25,.92));display:flex;align-items:flex-end;gap:10px}
+.ciu .txt div{flex:1}
+.ciu b{display:block;font:24px/1.05 "Lilita One",sans-serif;font-weight:400}
+.ciu small{font-size:14px;color:#dfe5f7}
+.ciu .loc{width:54px;height:62px;object-fit:contain;flex:none}
+.ciu .pel{position:absolute;top:8px;right:8px;width:40px;height:40px}
+.ciu .num{position:absolute;top:8px;left:8px}
+.poses{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 0 10px}
+.poses figure{flex:none;scroll-snap-align:center;margin:0;width:130px;background:var(--card);border-radius:14px;padding:8px;text-align:center}
+.poses img{height:150px;width:auto;margin:0 auto}
+.poses figcaption{font-size:13px;color:var(--soft)}
+.mejoras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.mejoras div{background:var(--bg2);border:1px solid var(--borde);border-radius:16px;padding:14px}
+.mejoras b{font:22px "Lilita One",sans-serif;font-weight:400;color:var(--oro)}
+@media(max-width:760px){.intro{grid-template-columns:minmax(0,1fr)}.mejoras{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="barra"><div class="ancho">
+  <img src="img/logo.webp" alt="Pikivoley" width="168" height="34">
+  <nav><a href="index.html">Mapa</a><a href="personajes.html" aria-current="page">Jugadores y ciudades</a><a href="tiktok.html">Video</a></nav>
+</div></header>
+
+<main>
+<section class="band"><div class="ancho intro">
+  <div>
+    <h1>Los jugadores de Pikivoley</h1>
+    <p>Once jugadores de distintas ciudades del Paraguay. Empezás con Juancito y Turri, y a los demás los sumás a tu equipo ganándoles en su ciudad del camino.</p>
+  </div>
+  <div class="desfile" id="desfile" aria-hidden="true"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="ancho">
+  <div class="grilla" id="jugadores"></div>
+  <h2 style="margin-top:40px">Todos arrancan iguales</h2>
+  <p class="suave" style="max-width:62ch">Ningún jugador es más fuerte que otro de entrada. A cada uno lo mejorás por separado con las monedas que ganás, hasta el nivel 5. Cada nivel suma un 3%.</p>
+  <div class="mejoras" id="mejoras"></div>
+</div></section>
+
+<section class="band" style="background:var(--bg2)" id="ciudades-sedes"><div class="ancho">
+  <h2>Las ciudades sedes</h2>
+  <p class="suave" style="max-width:62ch">Cada ciudad tiene su cancha, su pelota y, en muchas, su jugador local. Están en el orden en que se juegan. La final de la Copa Paraguay se juega en el Polideportivo.</p>
+  <div class="chips" id="regiones" style="margin-top:14px"></div>
+  <div class="ciudades" id="ciudades"></div>
+</div></section>
+</main>
+
+<footer class="band pie">Pikivoley, un juego de AlannaSoft hecho en Paraguay. Datos sacados del juego.</footer>
+
+<div class="velo" id="velo"></div>
+<div class="hoja" id="hoja" role="dialog" aria-modal="true" aria-label="Detalle"><button class="cerrar" id="cerrar" aria-label="Cerrar">✕</button><div id="contenido"></div></div>
+
+<script src="datos.js"></script>
+<script src="comun.js"></script>
+<script>
+{
+  const Pk = window.Piki, P = Pk.P, esc = Pk.esc;
+  const POSE = { festejo: 'Festejo', espera: 'Esperando', caminar: 'Caminando', correr: 'Corriendo', salto: 'Salto', cabezazo: 'Cabezazo', patada: 'Patada' };
+
+  function como(j) {
+    const c = Pk.ciudadDeJugador(j.id);
+    if (P.iniciales.includes(j.id)) return 'Viene con el juego';
+    if (c) return `Ganale en ${Pk.nombre(c)} (ciudad ${Pk.lugar(c)})`;
+    return 'Próximamente';
+  }
+  // Dónde aparece de rival: su ciudad y las copas que lo nombran
+  function rivalEn(j) {
+    const s = [];
+    const c = Pk.ciudadDeJugador(j.id); if (c) s.push(`Local en ${Pk.nombre(c)}`);
+    P.torneos.forEach(t => Pk.rondas(t.id).forEach(r => { if (r.rival === j.id) s.push(`${r.nombre} de la ${t.nombre}`); }));
+    return s;
+  }
+
+  document.getElementById('desfile').innerHTML = ['juancito', 'lacolo', 'comando', 'dorita', 'turri'].map(id => `<img src="${Pk.imgJugador(id, 'festejo')}" alt="">`).join('');
+  document.getElementById('jugadores').innerHTML = P.jugadores.map(j => `<button class="ficha" data-j="${esc(j.id)}">
+    <span class="pic"><img src="${Pk.imgJugador(j.id)}" alt="${esc(j.apodo)}" loading="lazy"></span>
+    <b>${esc(j.apodo)}</b><small>De ${esc(j.ciudad)}</small><span class="como">${esc(como(j))}</span></button>`).join('');
+
+  fetchMejoras();
+  function fetchMejoras() {
+    const m = [['Velocidad', 'Caminás y corrés más rápido'], ['Salto', 'Saltás más alto'], ['Remate', 'Tus golpes salen más fuertes']];
+    document.getElementById('mejoras').innerHTML = m.map(x => `<div><b>${x[0]}</b><div class="suave" style="font-size:15px">${x[1]}. Hasta +15% en el nivel 5.</div></div>`).join('');
+  }
+
+  let region = '';
+  function pintarCiudades() {
+    document.getElementById('regiones').innerHTML = [['', 'Todas'], ...P.regiones.map(r => [r.id, r.nombre])].map(([id, n]) => `<button class="chip" aria-pressed="${id === region}" data-r="${id}">${n}</button>`).join('');
+    const ids = P.orden.filter(id => !region || Pk.C[id].region === region);
+    let html = ids.map(id => {
+      const c = Pk.C[id];
+      return `<button class="ciu" data-c="${id}"><img class="f" src="${Pk.imgCancha(id)}" alt="" loading="lazy">
+        <span class="etq num" style="background:${Pk.color(c.region)}">${Pk.lugar(id)} · ${esc(Pk.R[c.region].nombre)}</span>
+        <img class="pel" src="${Pk.imgPelotaCiudad(id)}" alt="">
+        <span class="txt"><div><b>${esc(c.nombre)}</b><small>${c.rival ? 'Local: ' + esc(Pk.J[c.rival].apodo) : 'Rival del plantel'}</small></div>${c.rival ? `<img class="loc" src="${Pk.imgJugador(c.rival)}" alt="">` : ''}</span></button>`;
+    }).join('');
+    if (!region) html += `<button class="ciu" data-c="copa_paraguay"><img class="f" src="${Pk.imgCancha('polideportivo')}" alt="" loading="lazy">
+      <span class="etq num" style="background:var(--oro2)">La gran final</span><img class="pel" src="img/pelotas/paraguay.svg" alt="">
+      <span class="txt"><div><b>Polideportivo</b><small>Final de la Copa Paraguay</small></div></span></button>`;
+    document.getElementById('ciudades').innerHTML = html;
+  }
+  document.getElementById('regiones').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { region = b.dataset.r; pintarCiudades(); } });
+  pintarCiudades();
+
+  const hoja = document.getElementById('hoja'), velo = document.getElementById('velo'); let origen = null;
+  function mostrar(html, desde) {
+    document.getElementById('contenido').innerHTML = html; origen = desde;
+    hoja.classList.add('abierta'); velo.classList.add('abierta'); hoja.scrollTop = 0;
+    document.getElementById('cerrar').focus({ preventScroll: true });
+  }
+  function cerrar() { hoja.classList.remove('abierta'); velo.classList.remove('abierta'); origen && origen.focus({ preventScroll: true }); origen = null; }
+  document.getElementById('cerrar').addEventListener('click', cerrar);
+  velo.addEventListener('click', cerrar);
+  addEventListener('keydown', e => { if (e.key === 'Escape' && origen) cerrar(); });
+
+  document.getElementById('jugadores').addEventListener('click', e => {
+    const b = e.target.closest('.ficha'); if (!b) return;
+    const j = Pk.J[b.dataset.j], c = Pk.ciudadDeJugador(j.id) || P.orden[0];
+    const r = rivalEn(j);
+    mostrar(`<div class="foto" style="background-image:url(${Pk.imgCancha(Pk.ciudadDeJugador(j.id) || 'san_pedro')})"></div><div class="cuerpo">
+      <span class="etq" style="background:var(--rojo)">${esc(como(j))}</span>
+      <h2 style="margin-top:8px">${esc(j.apodo)}</h2><p class="suave" style="margin:4px 0 0">De ${esc(j.ciudad)}</p>
+      <div class="poses">${j.poses.map(p => `<figure><img src="${Pk.imgJugador(j.id, p)}" alt="${esc(j.apodo)}, ${POSE[p] || p}"><figcaption>${POSE[p] || p}</figcaption></figure>`).join('')}</div>
+      <h3 style="margin-top:8px">Dónde te lo cruzás</h3>
+      <ul class="lista">${r.length ? r.map(x => `<li><img src="img/icono.png" alt=""><div>${esc(x)}</div></li>`).join('') : '<li><div>Puede salir de rival sorteado en ciudades y copas</div></li>'}</ul></div>`, b);
+  });
+  document.getElementById('ciudades').addEventListener('click', e => {
+    const b = e.target.closest('.ciu'); if (!b) return;
+    const id = b.dataset.c;
+    mostrar(Pk.detalle(id === 'copa_paraguay' ? { tipo: 'final', id } : { tipo: 'ciudad', id }) + '</div>', b);
+  });
+}
+</script>
+</body>
+</html>

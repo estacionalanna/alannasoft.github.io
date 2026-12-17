@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camino a la Copa Paraguay</title>
+<meta name="claude:search" content="Mapa interactivo del recorrido del juego de fútvoley Pikivoley: 21 ciudades de Paraguay en cinco regiones, sus copas regionales y la final de la Copa Paraguay. Se elige la dificultad y se toca cada etapa para ver cuántos partidos hay que ganar, el rival y lo que se desbloquea. Estilo de juego, camino serpenteante de noche con escudos de cada ciudad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+<style>
+.tapa{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.tapa p{font-size:17px;max-width:60ch}
+.cifras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0}
+.cifras div{background:var(--bg2);border:1px solid var(--borde);border-radius:16px;padding:12px}
+.cifras b{display:block;font:44px/1 "Lilita One",sans-serif;color:var(--oro)}
+.cifras span{font-size:14px;color:var(--soft)}
+.barras{display:grid;gap:10px;margin-top:10px}
+.barras .f{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font-weight:800}
+.barras .t{height:16px;border-radius:9px;background:var(--bg2);overflow:hidden}
+.barras .t i{display:block;height:100%;background:var(--rojo);border-radius:9px}
+.barras .f.sel .t i{background:var(--oro)}
+.lado{position:sticky;top:76px}
+.mapa{position:relative;max-width:560px;margin-inline:auto}
+.nodo{position:absolute;transform:translate(-50%,-34px);display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;padding:0;width:150px;text-align:center}
+.disco{position:relative;width:68px;height:68px;border-radius:50%;border:4px solid var(--c);background:#000 center/cover;box-shadow:0 6px 16px rgba(0,0,0,.5);transition:transform .15s}
+.disco i{position:absolute;right:-8px;top:-8px;min-width:28px;height:28px;border-radius:14px;background:var(--c);font:16px/28px "Lilita One",sans-serif;font-style:normal;color:#fff;border:2px solid #0a1733}
+.nodo:hover .disco,.nodo:focus-visible .disco{transform:scale(1.08)}
+.nom{font:18px/1.05 "Lilita One",sans-serif;text-shadow:0 2px 6px #000}
+.gana{font-size:13px;font-weight:800;background:rgba(0,0,0,.55);border-radius:999px;padding:1px 9px;color:var(--oro)}
+.trofeo{width:76px;height:76px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6c2,var(--oro) 45%,var(--oro2));display:grid;place-items:center;box-shadow:0 0 0 4px #0a1733,0 0 24px rgba(255,210,63,.55)}
+.trofeo img{width:56px;height:56px}
+.final{width:220px;transform:translate(-50%,-60px)}
+.final .trofeo{width:128px;height:128px}.final .trofeo img{width:96px;height:96px}
+.final .nom{font-size:30px;color:var(--oro)}
+.copa .nom{color:var(--oro)}
+@media(max-width:900px){.tapa{grid-template-columns:minmax(0,1fr)}.lado{position:static}}
+@media(max-width:420px){.nodo{width:120px}.nom{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="barra"><div class="ancho">
+  <img src="img/logo.webp" alt="Pikivoley" width="168" height="34">
+  <nav><a href="index.html" aria-current="page">Mapa</a><a href="personajes.html">Jugadores y ciudades</a><a href="tiktok.html">Video</a></nav>
+</div></header>
+
+<main class="band"><div class="ancho tapa">
+  <section class="lado">
+    <h1>El camino a la Copa Paraguay</h1>
+    <p>Arrancás en San Pedro con Juancito y Turri. Cada ciudad que conquistás abre la siguiente, y al completar una región se abre su copa. Ganá las cinco copas y jugás la Copa Paraguay. Tocá cualquier etapa del mapa para ver los detalles.</p>
+    <div class="cifras">
+      <div><b>21</b><span>ciudades en 5 regiones</span></div>
+      <div><b>6</b><span>copas, la última es la Copa Paraguay</span></div>
+      <div><b id="minimo">81</b><span>victorias como mínimo para ser campeón</span></div>
+    </div>
+    <h3>¿En qué dificultad jugás?</h3>
+    <p class="suave" style="margin:4px 0 10px;font-size:15px">Cada ciudad pide 60 puntos. Cambia cuántas victorias necesitás en el mapa.</p>
+    <div class="chips" id="dif"></div>
+    <h3 style="margin-top:24px">Victorias para todo el camino</h3>
+    <div class="barras" id="barras"></div>
+    <p class="suave" style="font-size:14px">Ciudades más las 18 de las copas (3 partidos cada una).</p>
+  </section>
+  <section aria-label="Mapa del recorrido"><div class="mapa" id="mapa"></div></section>
+</div></main>
+
+<footer class="band pie">Pikivoley, un juego de AlannaSoft hecho en Paraguay. Datos sacados del juego.</footer>
+
+<div class="velo" id="velo"></div>
+<div class="hoja" id="hoja" role="dialog" aria-modal="true" aria-label="Detalle de la etapa"><button class="cerrar" id="cerrar" aria-label="Cerrar">✕</button><div id="contenido"></div>
+  <div class="cuerpo" style="margin-top:0;padding-top:0"><div class="nav"><button id="ant">Anterior</button><button id="sig">Siguiente</button></div></div></div>
+
+<script src="datos.js"></script>
+<script src="comun.js"></script>
+<script>
+{
+  const Pk = window.Piki, P = Pk.P;
+  let nivel = 1, mapa = null, abierta = -1;
+  try { const g = localStorage.getItem('piki-nivel'); if (g !== null) nivel = +g; } catch (e) {}
+
+  const totalCiudades = n => P.orden.length * Pk.victorias(n);
+  const copas = P.torneos.length * 3;
+  const total = n => totalCiudades(n) + copas;
+
+  function pintarDif() {
+    document.getElementById('dif').innerHTML = Pk.NIVEL.map((n, k) => `<button class="chip" aria-pressed="${k === nivel}" data-k="${k}">${n} · ${Pk.victorias(k)} por ciudad</button>`).join('');
+    const max = total(0);
+    document.getElementById('barras').innerHTML = Pk.NIVEL.map((n, k) => `<div class="f ${k === nivel ? 'sel' : ''}"><span>${n}</span><span class="t"><i style="width:${total(k) / max * 100}%"></i></span><span>${total(k)}</span></div>`).join('');
+    document.getElementById('minimo').textContent = total(2);
+    document.querySelectorAll('[data-gana]').forEach(el => el.textContent = `Ganá ${Pk.victorias(nivel)}`);
+  }
+  document.getElementById('dif').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    nivel = +b.dataset.k; try { localStorage.setItem('piki-nivel', nivel); } catch (e) {}
+    pintarDif();
+  });
+
+  function dibujar() {
+    const caja = document.getElementById('mapa');
+    const w = caja.clientWidth; if (mapa && mapa.w === w) return;
+    mapa = Pk.dibujarMapa(caja, w); mapa.w = w;
+    pintarDif();
+  }
+
+  const hoja = document.getElementById('hoja'), velo = document.getElementById('velo');
+  function abrir(i) {
+    const n = mapa.nodos[i]; abierta = i;
+    document.getElementById('contenido').innerHTML = Pk.detalle(n.e);
+    document.getElementById('ant').disabled = i === 0;
+    document.getElementById('sig').disabled = i === mapa.nodos.length - 1;
+    hoja.classList.add('abierta'); velo.classList.add('abierta'); hoja.scrollTop = 0;
+    document.getElementById('cerrar').focus({ preventScroll: true });
+  }
+  function cerrar() {
+    if (abierta < 0) return;
+    hoja.classList.remove('abierta'); velo.classList.remove('abierta');
+    const el = mapa.nodos[abierta].el; abierta = -1;
+    el && el.focus({ preventScroll: true });
+  }
+  document.getElementById('mapa').addEventListener('click', e => { const b = e.target.closest('.nodo'); if (b) abrir(+b.dataset.i); });
+  document.getElementById('cerrar').addEventListener('click', cerrar);
+  velo.addEventListener('click', cerrar);
+  document.getElementById('ant').addEventListener('click', () => abrir(abierta - 1));
+  document.getElementById('sig').addEventListener('click', () => abrir(abierta + 1));
+  addEventListener('keydown', e => {
+    if (abierta < 0) return;
+    if (e.key === 'Escape') cerrar();
+    if (e.key === 'ArrowRight' && abierta < mapa.nodos.length - 1) abrir(abierta + 1);
+    if (e.key === 'ArrowLeft' && abierta > 0) abrir(abierta - 1);
+  });
+
+  const ro = new ResizeObserver(dibujar); ro.observe(document.getElementById('mapa'));
+  dibujar();
+  const h = location.hash.slice(1).replace(/-/g, '_');
+  if (h) { const i = mapa.nodos.findIndex(n => n.e.id === h); if (i >= 0) abrir(i); }
+}
+</script>
+</body>
+</html>
