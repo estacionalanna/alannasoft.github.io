@@ -2,679 +2,298 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AlannaSoft · Soluciones Tecnológicas · Paraguay</title>
-<meta name="description" content="AlannaSoft: apps hechas en Paraguay. Pikivoley (fútvoley paraguayo), Alivia (salud), Uhei Set (DJ virtual en vivo), RogaStay y Estación Alanna Café.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AlannaSoft · Apps, juegos y sistemas hechos en Paraguay</title>
+<meta name="claude:search" content="Página de AlannaSoft, estudio de apps, juegos y sistemas de Arroyos y Esteros, Paraguay. Muestra los juegos San Juan Ara y Pikivoley, las apps Alivia, Uhei Set, RogaStay y Estación Alanna Café, y el correo de contacto. Fondo verde noche con terracota y un logo con forma de ñandutí.">
+<meta name="description" content="AlannaSoft crea apps, juegos y sistemas en Paraguay: San Juan Ara, Pikivoley, Alivia, Uhei Set, RogaStay y Estación Alanna Café.">
+<meta name="theme-color" content="#16211B">
+<link rel="icon" href="marca/alannasoft-icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="marca/apple-touch-icon.png">
+
+<!-- Vista previa al compartir el link (WhatsApp, TikTok, Facebook) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="AlannaSoft">
+<meta property="og:description" content="Apps, juegos y sistemas hechos en Paraguay.">
+<meta property="og:url" content="https://estacionalanna.github.io/alannasoft.github.io/">
+<meta property="og:image" content="https://estacionalanna.github.io/alannasoft.github.io/marca/vista-previa.png">
+<meta name="twitter:card" content="summary_large_image">
+
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  @font-face { font-family: Outfit; src: url(fuentes/outfit.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
 
+  /* ---------- Colores del logo ---------- */
   :root {
+    color-scheme: light;
+    --noche: #16211B;
+    --noche-2: #22312A;
     --terracota: #E07B54;
-    --terracota-oscuro: #c96a45;
-    --fondo: #0A0F0D;
-    --fondo2: #111811;
-    --fondo3: #162016;
-    --texto: #E8F5E9;
-    --texto2: #90A890;
-    --borde: rgba(224, 123, 84, 0.18);
-    --borde2: rgba(224, 123, 84, 0.35);
+    --terracota-osc: #A8421B;   /* para texto sobre fondo claro */
+    --claro: #F2F5F1;
+    --blanco: #FFFFFF;
+    --gris: #526058;            /* texto secundario sobre claro */
+    --gris-noche: #B4C3BA;      /* texto secundario sobre oscuro */
   }
 
-  html { scroll-behavior: smooth; }
+  /* ---------- Base ---------- */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+  body { font: 400 17px/1.6 Outfit, system-ui, sans-serif; color: var(--noche); background: var(--claro); overflow-x: clip; }
+  img, svg { display: block; max-width: 100%; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--terracota); outline-offset: 3px; border-radius: 6px; }
+  .caja { width: min(1140px, 100% - 40px); margin-inline: auto; }
+  section { padding: 88px 0; }
+  h1, h2, h3 { line-height: 1.08; letter-spacing: -.02em; font-weight: 600; text-wrap: balance; }
+  h2 { font-size: clamp(2rem, 5vw, 3rem); }
 
-  body {
-    background: var(--fondo);
-    color: var(--texto);
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    line-height: 1.7;
-    min-height: 100vh;
-  }
+  .boton { display: inline-flex; align-items: center; min-height: 48px; padding: 10px 24px; border-radius: 99px; font-weight: 600; text-decoration: none; transition: background .2s; }
+  .lleno { background: var(--terracota); color: var(--noche); }
+  .lleno:hover { background: #EC9270; }
+  .linea { box-shadow: inset 0 0 0 2px currentColor; }
+  .linea:hover { background: rgba(128, 150, 138, .18); }
+  .botones { display: flex; flex-wrap: wrap; gap: 12px; }
 
-  /* NAV */
-  nav {
-    position: sticky;
-    top: 0;
-    background: rgba(10, 15, 13, 0.92);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--borde);
-    padding: 0.9rem 2rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    z-index: 100;
-  }
-  .nav-logo { display: flex; align-items: center; gap: 8px; text-decoration: none; }
-  .nav-logo img { width: 26px; height: 26px; }
-  .nav-logo-text {
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: var(--terracota);
-    letter-spacing: 0.04em;
-  }
-  .nav-links { display: flex; gap: 1.8rem; list-style: none; }
-  .nav-links a {
-    color: var(--texto2);
-    text-decoration: none;
-    font-size: 0.88rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    transition: color 0.2s;
-  }
-  .nav-links a:hover { color: var(--terracota); }
+  /* ---------- Menú ---------- */
+  .menu { position: sticky; top: 0; z-index: 10; background: var(--noche); color: var(--blanco); }
+  .menu .caja { display: flex; justify-content: space-between; align-items: center; height: 68px; }
+  .menu img { height: 30px; width: auto; }
+  .menu nav { display: flex; gap: 28px; }
+  .menu nav a { text-decoration: none; color: var(--gris-noche); padding: 12px 0; }
+  .menu nav a:hover { color: var(--blanco); }
 
-  /* HERO */
-  .hero {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 6rem 2rem 4rem;
-    max-width: 860px;
-    margin: 0 auto;
-    position: relative;
-    overflow: hidden;
-  }
-  .hero-pattern {
-    position: absolute;
-    top: -80px;
-    right: -120px;
-    width: 480px;
-    height: 480px;
-    opacity: 0.14;
-    pointer-events: none;
-    z-index: 0;
-  }
-  .hero-logo, .hero-tag, .hero h1, .hero-desc, .hero-btns, .hero-scroll {
-    position: relative;
-    z-index: 1;
-  }
-  .hero-logo { width: 76px; height: auto; margin-bottom: 1.6rem; }
-  .hero-tag {
-    font-size: 0.8rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--terracota);
-    margin-bottom: 1.5rem;
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-  }
-  .hero-tag::before {
-    content: '';
-    display: inline-block;
-    width: 28px;
-    height: 2px;
-    background: var(--terracota);
-  }
-  .hero h1 {
-    font-size: clamp(2.4rem, 7vw, 4.5rem);
-    font-weight: 800;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    margin-bottom: 1.5rem;
-  }
-  .hero h1 span { color: var(--terracota); }
-  .hero-desc {
-    font-size: 1.1rem;
-    color: var(--texto2);
-    max-width: 560px;
-    margin-bottom: 2rem;
-    line-height: 1.8;
-  }
-  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
-  .btn {
-    padding: 0.75rem 1.6rem;
-    border-radius: 6px;
-    font-size: 0.9rem;
-    font-weight: 600;
-    text-decoration: none;
-    letter-spacing: 0.03em;
-    transition: all 0.2s;
-    cursor: pointer;
-    border: none;
-  }
-  .btn-primary {
-    background: var(--terracota);
-    color: #0A0F0D;
-  }
-  .btn-primary:hover { background: var(--terracota-oscuro); transform: translateY(-1px); }
-  .btn-outline {
-    background: transparent;
-    color: var(--terracota);
-    border: 1.5px solid var(--borde2);
-  }
-  .btn-outline:hover { border-color: var(--terracota); background: rgba(224,123,84,0.07); }
+  /* ---------- Portada ---------- */
+  .portada { background: var(--noche); color: var(--blanco); padding: 72px 0 104px; overflow: hidden; }
+  .portada .caja { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 64px; align-items: center; }
+  .portada h1 { font-size: clamp(2.5rem, 6.2vw, 4.4rem); line-height: 1.02; }
+  .portada p { font-size: 1.2rem; font-weight: 300; color: #DCE5DF; margin: 26px 0 34px; max-width: 32em; }
+  .simbolo { width: 100%; height: auto; }
+  #nanduti { transform-origin: 54px 64px; }
 
-  .club-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--fondo3);
-    border: 1px solid var(--borde);
-    border-radius: 20px;
-    padding: 6px 14px;
-  }
-  .club-flag {
-    width: 18px; height: 12px;
-    border-radius: 2px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    border: 1px solid var(--borde2);
-  }
-  .club-flag div { flex: 1; }
-  .club-flag div:nth-child(1) { background: #fff; }
-  .club-flag div:nth-child(2) { background: #000; }
-  .club-flag div:nth-child(3) { background: #fff; }
-  .club-chip span { font-size: 0.78rem; color: var(--texto2); }
+  /* ---------- Lo que creo ---------- */
+  .creo { background: var(--terracota); }
+  .creo .caja { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 56px; }
+  .creo dl { display: grid; gap: 28px; }
+  .creo dt { font-size: 1.5rem; font-weight: 600; line-height: 1.2; }
+  .creo dd { margin-top: 4px; max-width: 36em; }
 
-  .hero-scroll {
-    margin-top: 3rem;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    color: var(--texto2);
-    font-size: 0.78rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-  .scroll-line {
-    width: 40px; height: 1px;
-    background: var(--texto2);
-  }
+  /* ---------- Juegos ---------- */
+  .juego { margin-top: 56px; }
+  .juego + .juego { margin-top: 96px; }
+  .fotos { display: grid; grid-template-columns: 2fr 1fr; gap: 14px; }
+  .fotos img { width: 100%; height: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 18px; }
+  .fotos img:first-child { grid-row: span 2; border-radius: 28px; }
+  .ficha { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 20px 56px; margin-top: 28px; }
+  .nombre { display: flex; gap: 18px; align-items: center; align-self: start; }
+  .nombre img { width: 72px; height: 72px; border-radius: 18px; flex: none; }
+  .nombre h3 { font-size: 2rem; }
+  .estado { color: var(--terracota-osc); font-weight: 500; }
+  .ficha .botones { margin-top: 22px; }
 
-  /* SECTION BASE */
-  section {
-    padding: 5rem 2rem;
-    max-width: 900px;
-    margin: 0 auto;
-  }
-  .section-label {
-    font-size: 0.75rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--terracota);
-    margin-bottom: 0.6rem;
-  }
-  .section-title {
-    font-size: clamp(1.6rem, 4vw, 2.4rem);
-    font-weight: 700;
-    margin-bottom: 1rem;
-    letter-spacing: -0.01em;
-  }
-  .section-sep {
-    width: 40px; height: 3px;
-    background: var(--terracota);
-    border-radius: 2px;
-    margin-bottom: 3rem;
-  }
+  /* ---------- Apps ---------- */
+  .apps { background: var(--blanco); }
+  .lista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 52px 56px; margin-top: 52px; }
+  .lista svg { width: 56px; height: 56px; padding: 14px; border-radius: 50%; background: var(--noche); color: var(--terracota); margin-bottom: 18px; }
+  .lista h3 { font-size: 1.55rem; margin-bottom: 4px; }
+  .lista p:last-child { color: var(--gris); margin-top: 8px; max-width: 34em; }
 
-  /* SOBRE MI */
-  .about-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2.5rem;
-    align-items: start;
-  }
-  .about-text p {
-    color: var(--texto2);
-    line-height: 1.9;
-    margin-bottom: 1rem;
-    font-size: 0.97rem;
-  }
-  .about-stats {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
-  }
-  .stat-card {
-    background: var(--fondo3);
-    border: 1px solid var(--borde);
-    border-radius: 10px;
-    padding: 1.2rem 1rem;
-    text-align: center;
-  }
-  .stat-num {
-    font-size: 2rem;
-    font-weight: 800;
-    color: var(--terracota);
-    line-height: 1;
-    margin-bottom: 0.3rem;
-  }
-  .stat-label {
-    font-size: 0.75rem;
-    color: var(--texto2);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-  }
+  /* ---------- Sobre mí ---------- */
+  .sobre { background: var(--noche); color: var(--blanco); }
+  .sobre .caja { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 56px; }
+  .sobre p { font-size: 1.2rem; font-weight: 300; color: #DCE5DF; max-width: 34em; }
+  .sobre p + p { margin-top: 20px; }
+  .sobre .uso { font-size: 1rem; font-weight: 400; color: var(--gris-noche); margin-top: 32px; }
+  .sobre .uso b { color: var(--blanco); font-weight: 500; }
 
-  /* PROYECTOS */
-  .projects-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 1.5rem;
-  }
-  .project-card {
-    background: var(--fondo2);
-    border: 1px solid var(--borde);
-    border-radius: 14px;
-    padding: 1.8rem;
-    transition: border-color 0.25s, transform 0.25s;
-    position: relative;
-    overflow: hidden;
-  }
-  .project-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 3px;
-    background: var(--terracota);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.3s;
-  }
-  .project-card:hover {
-    border-color: var(--borde2);
-    transform: translateY(-4px);
-  }
-  .project-card:hover::before { transform: scaleX(1); }
+  /* ---------- Contacto ---------- */
+  .contacto h2 { max-width: 15em; }
+  .contacto p { margin: 20px 0 32px; font-size: 1.15rem; color: var(--gris); max-width: 34em; }
+  .correo { display: inline-block; font-size: clamp(1.3rem, 4.6vw, 2.6rem); font-weight: 600; letter-spacing: -.02em; color: var(--terracota-osc); text-decoration-thickness: 2px; text-underline-offset: .18em; }
 
-  .project-icon {
-    width: 48px; height: 48px;
-    background: rgba(224,123,84,0.1);
-    border: 1px solid var(--borde);
-    border-radius: 12px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.5rem;
-    margin-bottom: 1.2rem;
-  }
-  .project-status {
-    display: inline-block;
-    font-size: 0.7rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    padding: 3px 10px;
-    border-radius: 20px;
-    margin-bottom: 1rem;
-    font-weight: 600;
-  }
-  .status-active { background: rgba(224,123,84,0.12); color: var(--terracota); border: 1px solid rgba(224,123,84,0.25); }
-  .status-dev { background: rgba(52,152,219,0.12); color: #5dade2; border: 1px solid rgba(52,152,219,0.25); }
-  .status-next { background: rgba(243,156,18,0.1); color: #f0b429; border: 1px solid rgba(243,156,18,0.2); }
+  footer { background: var(--noche); color: var(--gris-noche); padding: 40px 0; font-size: .95rem; }
+  footer .caja { display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center; }
+  footer img { height: 26px; width: auto; }
 
-  .project-name {
-    font-size: 1.2rem;
-    font-weight: 700;
-    margin-bottom: 0.4rem;
-    color: var(--texto);
+  /* ---------- Celular ---------- */
+  @media (max-width: 760px) {
+    section { padding: 64px 0; }
+    .portada { padding: 44px 0 56px; }
+    .portada .caja, .creo .caja, .ficha, .sobre .caja, .lista { grid-template-columns: minmax(0, 1fr); }
+    .portada .caja { gap: 48px; }
+    .portada p { font-size: 1.1rem; margin: 20px 0 28px; }
+    .simbolo { width: 72%; margin: 0 auto; }
+    .creo .caja, .sobre .caja { gap: 32px; }
+    .fotos { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .fotos img:first-child { grid-column: span 2; grid-row: auto; border-radius: 20px; }
+    .fotos img { border-radius: 14px; }
+    .menu img { height: 25px; }
+    .menu nav { gap: 18px; font-size: .98rem; }
+    .menu .solo-pc { display: none; }
+    .lista { gap: 44px; }
   }
-  .project-desc {
-    font-size: 0.88rem;
-    color: var(--texto2);
-    line-height: 1.7;
-    margin-bottom: 1.3rem;
-  }
-  .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-  .tag {
-    font-size: 0.72rem;
-    background: rgba(224,123,84,0.06);
-    color: var(--texto2);
-    border: 1px solid var(--borde);
-    border-radius: 4px;
-    padding: 2px 8px;
-    letter-spacing: 0.04em;
-  }
-
-  /* PROYECTO DESTACADO (Pikivoley) */
-  .project-card.destacado { grid-column: 1 / -1; }
-  @media (min-width: 641px) { .projects-grid { grid-template-columns: repeat(2, 1fr); } }
-  .destacado-cabecera { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
-  .destacado-cabecera .project-name { margin-bottom: 0; }
-  .app-icono { width: 56px; height: 56px; border-radius: 14px; border: 1px solid var(--borde2); flex: none; }
-  .shots {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0.8rem;
-    margin: 0 0 1.4rem;
-  }
-  .shots img {
-    width: 100%;
-    height: auto;
-    display: block;
-    border-radius: 8px;
-    border: 1px solid var(--borde);
-  }
-  .project-links { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.3rem; }
-  .btn-chico { padding: 0.5rem 1.1rem; font-size: 0.82rem; }
-  .btn-apagado { opacity: 0.55; cursor: default; pointer-events: none; }
-
-  /* STACK */
-  .stack-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-    gap: 1rem;
-  }
-  .stack-item {
-    background: var(--fondo2);
-    border: 1px solid var(--borde);
-    border-radius: 10px;
-    padding: 1rem;
-    text-align: center;
-    font-size: 0.82rem;
-    color: var(--texto2);
-    transition: border-color 0.2s, color 0.2s;
-  }
-  .stack-item:hover { border-color: var(--borde2); color: var(--texto); }
-  .stack-icon { font-size: 1.4rem; margin-bottom: 0.4rem; }
-
-  /* CONTACTO */
-  .contact-box {
-    background: var(--fondo3);
-    border: 1px solid var(--borde);
-    border-radius: 16px;
-    padding: 3rem;
-    text-align: center;
-  }
-  .contact-box p {
-    color: var(--texto2);
-    margin-bottom: 1.2rem;
-    max-width: 480px;
-    margin-left: auto;
-    margin-right: auto;
-  }
-  .contact-box p.invite {
-    margin-bottom: 2rem;
-    color: var(--texto);
-  }
-  .contact-email {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    color: var(--terracota);
-    font-size: 1.1rem;
-    font-weight: 600;
-    text-decoration: none;
-    margin-bottom: 2rem;
-    transition: opacity 0.2s;
-  }
-  .contact-email:hover { opacity: 0.8; }
-
-  /* FOOTER */
-  footer {
-    border-top: 1px solid var(--borde);
-    padding: 2rem;
-    text-align: center;
-    color: var(--texto2);
-    font-size: 0.8rem;
-  }
-  footer span { color: var(--terracota); }
-
-  /* MOBILE */
-  @media (max-width: 640px) {
-    nav { padding: 0.8rem 1.2rem; }
-    .nav-links { gap: 0.8rem; }
-    .nav-links a { font-size: 0.72rem; letter-spacing: 0.02em; }
-    .nav-logo-text { font-size: 1rem; }
-    .hero { padding: 5rem 1.2rem 3rem; }
-    section { padding: 3.5rem 1.2rem; }
-    .about-grid { grid-template-columns: 1fr; }
-    .contact-box { padding: 2rem 1.2rem; }
-    .shots { grid-template-columns: 1fr; }
-  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
 
-<nav>
-  <a class="nav-logo" href="#">
-    <img src="logo.png" alt="AlannaSoft">
-    <span class="nav-logo-text">AlannaSoft</span>
-  </a>
-  <ul class="nav-links">
-    <li><a href="#proyectos">Proyectos</a></li>
-    <li><a href="#stack">Stack</a></li>
-    <li><a href="#contacto">Contacto</a></li>
-  </ul>
-</nav>
+<header class="menu">
+  <div class="caja">
+    <a href="#inicio"><img src="marca/alannasoft-horizontal-fondo-oscuro.svg" width="178" height="30" alt="AlannaSoft, inicio"></a>
+    <nav aria-label="Secciones">
+      <a href="#juegos">Juegos</a>
+      <a href="#apps">Apps</a>
+      <a class="solo-pc" href="#sobre-mi">Sobre mí</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
 
 <main>
 
-  <!-- HERO -->
-  <div class="hero">
-    <svg class="hero-pattern" viewBox="0 0 480 480" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="240" cy="240" r="220" fill="none" stroke="#E07B54" stroke-width="1"/>
-      <circle cx="240" cy="240" r="170" fill="none" stroke="#E07B54" stroke-width="1"/>
-      <circle cx="240" cy="240" r="120" fill="none" stroke="#E07B54" stroke-width="1"/>
-      <circle cx="240" cy="240" r="70" fill="none" stroke="#E07B54" stroke-width="1"/>
-      <circle cx="240" cy="240" r="20" fill="none" stroke="#E07B54" stroke-width="1"/>
-      <line x1="240" y1="10" x2="240" y2="470" stroke="#E07B54" stroke-width="1"/>
-      <line x1="10" y1="240" x2="470" y2="240" stroke="#E07B54" stroke-width="1"/>
-      <line x1="76" y1="76" x2="404" y2="404" stroke="#E07B54" stroke-width="1"/>
-      <line x1="76" y1="404" x2="404" y2="76" stroke="#E07B54" stroke-width="1"/>
-    </svg>
-    <img src="logo.png" alt="AlannaSoft" class="hero-logo">
-    <p class="hero-tag">Arroyos Esteros, Paraguay</p>
-    <h1>
-      Hola, soy<br>
-      <span>José.</span><br>
-      Creo apps moviles.
-    </h1>
-    <p class="hero-desc">
-      Desarrollador autodidacta, con oficina en Arroyos Esteros. Hoy construyo
-      Pikivoley, un juego de fútvoley paraguayo, junto con Alivia, Uhei Set y
-      RogaStay, una plataforma de reservas que ya conecta turistas y anfitriones
-      reales en Paraguay.
-    </p>
-    <div class="hero-btns">
-      <a href="#proyectos" class="btn btn-primary">Ver proyectos</a>
-      <a href="#contacto" class="btn btn-outline">Contacto</a>
-      <div class="club-chip">
-        <div class="club-flag"><div></div><div></div><div></div></div>
-        <span>Hincha de Olimpia</span>
-      </div>
-    </div>
-    <div class="hero-scroll">
-      <div class="scroll-line"></div>
-      scroll para ver más
-    </div>
-  </div>
-
-  <!-- SOBRE MÍ -->
-  <section id="sobre-mi">
-    <p class="section-label">Sobre mí</p>
-    <h2 class="section-title">De maquinaria pesada<br>a apps para Paraguay</h2>
-    <div class="section-sep"></div>
-    <div class="about-grid">
-      <div class="about-text">
-        <p>
-          A los 40 años decidí convertir mi pasión por la tecnología en algo concreto.
-          Sin estudios formales en sistemas, aprendí a programar por mi cuenta — de noche,
-          después de mis jornadas operando maquinaria pesada — para resolver problemas
-          que veo cada día en mi comunidad.
-        </p>
-        <p>
-          Hoy trabajo con React Native, Flutter, Firebase y Godot (para juegos),
-          construyendo aplicaciones móviles enfocadas en el mercado paraguayo. RogaStay,
-          mi primer proyecto real, ya conecta anfitriones y turistas en el interior del país.
-        </p>
-      </div>
-      <div class="about-stats">
-        <div class="stat-card">
-          <div class="stat-num">2</div>
-          <div class="stat-label">Apps en produccion</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-num">PY</div>
-          <div class="stat-label">Enfoque local</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-num">40+</div>
-          <div class="stat-label">Años de experiencia de vida</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-num">0→1</div>
-          <div class="stat-label">Autodidacta total</div>
+  <!-- PORTADA -->
+  <section class="portada" id="inicio">
+    <div class="caja">
+      <div>
+        <h1>Me apasiona la computación y creo soluciones con ella.</h1>
+        <p>Soy José, de Arroyos y Esteros, Paraguay. En AlannaSoft hago apps, juegos y sistemas para problemas reales de la gente y los negocios de acá.</p>
+        <div class="botones">
+          <a class="boton lleno" href="#contacto">Contame tu idea</a>
+          <a class="boton linea" href="#juegos">Ver lo que hice</a>
         </div>
       </div>
+      <svg class="simbolo" viewBox="10 20 95 88" aria-hidden="true">
+        <circle cx="54" cy="64" r="37" fill="none" stroke="#fff" stroke-width="13"/>
+        <path d="M97.5 27V101" stroke="#fff" stroke-width="13" stroke-linecap="round"/>
+        <g id="nanduti" stroke="#E07B54" stroke-width="5" stroke-linecap="round">
+          <path d="M66 64H75M62.49 72.49 68.85 78.85M54 76V85M45.51 72.49 39.15 78.85M42 64H33M45.51 55.51 39.15 49.15M54 52V43M62.49 55.51 68.85 49.15"/>
+          <circle cx="54" cy="64" r="5.5" fill="#E07B54" stroke="none"/>
+        </g>
+      </svg>
     </div>
   </section>
 
-  <!-- PROYECTOS -->
-  <section id="proyectos">
-    <p class="section-label">Proyectos</p>
-    <h2 class="section-title">Apps que estoy construyendo</h2>
-    <div class="section-sep"></div>
-    <div class="projects-grid">
+  <!-- LO QUE CREO -->
+  <section class="creo">
+    <div class="caja">
+      <h2>Lo que puedo crear para vos</h2>
+      <dl>
+        <div><dt>Apps para celular</dt><dd>Reservas, agendas, consultas y pedidos, pensados para usarse fácil desde el teléfono.</dd></div>
+        <div><dt>Sistemas para negocios</dt><dd>Ventas, productos, caja y reportes en un solo lugar, como el que usa mi propia cafetería.</dd></div>
+        <div><dt>Juegos</dt><dd>Juegos para Android con nuestras ciudades, nuestras fiestas y nuestra forma de hablar.</dd></div>
+      </dl>
+    </div>
+  </section>
 
-      <div class="project-card destacado">
-        <div class="destacado-cabecera">
-          <img class="app-icono" src="img/pikivoley-icono.png" alt="Ícono de Pikivoley">
+  <!-- JUEGOS -->
+  <section id="juegos">
+    <div class="caja">
+      <h2>Juegos bien paraguayos</h2>
+
+      <article class="juego">
+        <div class="fotos">
+          <img src="img/sanjuan/sanjuan-1.jpg" width="1120" height="630" alt="La plaza de la fiesta de San Juan de noche, con banderines y toro candil">
+          <img src="img/sanjuan/sanjuan-2.jpg" width="1120" height="630" alt="El hipódromo de día" loading="lazy">
+          <img src="img/sanjuan/sanjuan-3.jpg" width="1120" height="630" alt="Una calle del pueblo al atardecer" loading="lazy">
+        </div>
+        <div class="ficha">
+          <div class="nombre">
+            <img src="img/sanjuan/icono.png" width="72" height="72" alt="">
+            <div><h3>San Juan Ara</h3><p class="estado">Próximamente en Google Play</p></div>
+          </div>
           <div>
-            <div class="project-status status-next">Próximamente en Google Play</div>
-            <div class="project-name">Pikivoley</div>
+            <p>La fiesta de San Juan y la vida en el campo, en un juego 3D hecho con bloques. Rompé el kambuchi, esquivá el toro candil, bailá el pericón, corré en el hipódromo y construí tu propio rancho. Funciona sin internet.</p>
+            <div class="botones"><a class="boton linea" href="san-juan-ara/privacidad.html">Política de privacidad</a></div>
           </div>
         </div>
-        <div class="shots">
-          <img src="img/pikivoley-1.jpg" alt="Partido de fútvoley en la playa de Encarnación" loading="lazy">
-          <img src="img/pikivoley-2.jpg" alt="El Camino: ciudades de Paraguay con estrellas" loading="lazy">
-          <img src="img/pikivoley-3.jpg" alt="Partido de noche en Arroyos y Esteros" loading="lazy">
-        </div>
-        <p class="project-desc">
-          Juego de fútvoley paraguayo para celulares Android. Se juega sin manos: solo con
-          cabeza, pecho y pies. Recorré 21 ciudades de Paraguay, ganá las copas de cada región
-          y desbloqueá a 9 jugadores. Se puede jugar sin conexión.
-        </p>
-        <div class="project-tags">
-          <span class="tag">Godot</span>
-          <span class="tag">GDScript</span>
-          <span class="tag">Android</span>
-          <span class="tag">Juego</span>
-        </div>
-        <div class="project-links">
-          <a class="btn btn-primary btn-chico" href="pikivoley/">Ver la página del juego</a>
-          <span class="btn btn-outline btn-chico btn-apagado">Próximamente en Google Play</span>
-          <a class="btn btn-outline btn-chico" href="https://estacionalanna.github.io/pikivoley-privacidad/">Política de privacidad</a>
-        </div>
-      </div>
+      </article>
 
-      <div class="project-card">
-        <div class="project-icon">🌿</div>
-        <div class="project-status status-dev">En desarrollo</div>
-        <div class="project-name">Alivia</div>
-        <p class="project-desc">
-          App de salud para conectar pacientes con profesionales, empezando por psicología.
-          Agendá consultas por mensaje o videollamada; el profesional maneja su agenda,
-          historias y tests desde la misma app.
-        </p>
-        <div class="project-tags">
-          <span class="tag">React Native</span>
-          <span class="tag">Expo</span>
-          <span class="tag">Firebase</span>
-          <span class="tag">Salud</span>
+      <article class="juego">
+        <div class="fotos">
+          <img src="img/pikivoley-1.jpg" width="960" height="540" alt="Partido de fútvoley en la playa de Encarnación" loading="lazy">
+          <img src="img/pikivoley-2.jpg" width="960" height="540" alt="El Camino: ciudades de Paraguay con estrellas" loading="lazy">
+          <img src="img/pikivoley-3.jpg" width="960" height="540" alt="Partido de noche en Arroyos y Esteros" loading="lazy">
         </div>
-      </div>
-
-      <div class="project-card">
-        <div class="project-icon">🎧</div>
-        <div class="project-status status-dev">En desarrollo</div>
-        <div class="project-name">Uhei Set</div>
-        <p class="project-desc">
-          DJ virtual para transmisiones en vivo y fiestas: un DJ robot en la playa, pedidos
-          de temas, saludos en directo y gente bailando. Hoy lo uso para hacer lives en
-          TikTok.
-        </p>
-        <div class="project-tags">
-          <span class="tag">App web</span>
-          <span class="tag">TikTok LIVE</span>
-          <span class="tag">Música</span>
-          <span class="tag">IA</span>
+        <div class="ficha">
+          <div class="nombre">
+            <img src="img/pikivoley-icono.png" width="72" height="72" alt="">
+            <div><h3>Pikivoley</h3><p class="estado">Próximamente en Google Play</p></div>
+          </div>
+          <div>
+            <p>Fútvoley paraguayo para celulares Android. Se juega sin manos: solo cabeza, pecho y pies. Recorré 21 ciudades de Paraguay, ganá las copas de cada región y desbloqueá a 9 jugadores. Funciona sin internet.</p>
+            <div class="botones">
+              <a class="boton lleno" href="pikivoley/">Ver la página del juego</a>
+              <a class="boton linea" href="https://estacionalanna.github.io/pikivoley-privacidad/">Política de privacidad</a>
+            </div>
+          </div>
         </div>
-      </div>
-
-      <div class="project-card">
-        <div class="project-icon">🏡</div>
-        <div class="project-status status-active">En produccion</div>
-        <div class="project-name">RogaStay</div>
-        <p class="project-desc">
-          Plataforma de reservas de alojamiento para cabañas, quintas y hospedajes
-          en Paraguay. Conecta propietarios (Rogajára) con turistas de forma simple
-          y accesible — ya en uso por establecimientos reales.
-        </p>
-        <div class="project-tags">
-          <span class="tag">React Native</span>
-          <span class="tag">Expo</span>
-          <span class="tag">Firebase</span>
-          <span class="tag">Mobile</span>
-        </div>
-      </div>
-
-      <div class="project-card">
-        <div class="project-icon">☕</div>
-        <div class="project-status status-active">En produccion</div>
-        <div class="project-name">Estación Alanna Café</div>
-        <p class="project-desc">
-          Sistema de gestión para mi propia cafetería. Módulos de ventas, productos,
-          caja registradora y reportes, en uso diario en Estación Alanna. Con
-          potencial de escalar como SaaS para otras PyMEs paraguayas.
-        </p>
-        <div class="project-tags">
-          <span class="tag">Firebase</span>
-          <span class="tag">Firestore</span>
-          <span class="tag">GitHub</span>
-          <span class="tag">Web App</span>
-        </div>
-      </div>
-
+      </article>
     </div>
   </section>
 
-  <!-- STACK -->
-  <section id="stack">
-    <p class="section-label">Tecnologías</p>
-    <h2 class="section-title">Mi stack de desarrollo</h2>
-    <div class="section-sep"></div>
-    <div class="stack-grid">
-      <div class="stack-item"><div class="stack-icon">⚛️</div>React Native</div>
-      <div class="stack-item"><div class="stack-icon">📱</div>Expo</div>
-      <div class="stack-item"><div class="stack-icon">🐦</div>Flutter</div>
-      <div class="stack-item"><div class="stack-icon">🎮</div>Godot</div>
-      <div class="stack-item"><div class="stack-icon">🔥</div>Firebase</div>
-      <div class="stack-item"><div class="stack-icon">🗄️</div>Firestore</div>
-      <div class="stack-item"><div class="stack-icon">🐙</div>GitHub</div>
-      <div class="stack-item"><div class="stack-icon">🟨</div>JavaScript</div>
-      <div class="stack-item"><div class="stack-icon">💻</div>VS Code</div>
+  <!-- APPS -->
+  <section class="apps" id="apps">
+    <div class="caja">
+      <h2>Apps y sistemas</h2>
+      <div class="lista">
+        <article>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7M5.5 9.5V20h13V9.5M10 20v-6h4v6"/></svg>
+          <h3>RogaStay</h3><p class="estado">En producción</p>
+          <p>Reservas de cabañas, quintas y hospedajes en Paraguay. Conecta a los propietarios (Rogajára) con los turistas, y ya la usan establecimientos reales.</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5ZM17 10.5h1.5a2.5 2.5 0 0 1 0 5H17M8 3v2.5M13 3v2.5"/></svg>
+          <h3>Estación Alanna Café</h3><p class="estado">En producción</p>
+          <p>El sistema de mi propia cafetería: ventas, productos, caja y reportes, en uso todos los días.</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20S3.5 15 3.5 9A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8.5 2c0 6-8.5 11-8.5 11Z"/></svg>
+          <h3>Alivia</h3><p class="estado">En desarrollo</p>
+          <p>Conecta pacientes con profesionales de la salud, empezando por psicología. Consultas por mensaje o videollamada, con agenda, historias y tests en la misma app.</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3M4 14h3v6H5a1 1 0 0 1-1-1ZM20 14h-3v6h2a1 1 0 0 0 1-1Z"/></svg>
+          <h3>Uhei Set</h3><p class="estado">En desarrollo</p>
+          <p>Un DJ virtual para fiestas y transmisiones en vivo, con pedidos de temas y saludos en directo. Hoy lo uso en mis lives de TikTok.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE MÍ -->
+  <section class="sobre" id="sobre-mi">
+    <div class="caja">
+      <h2>Aprendí a programar porque me apasiona</h2>
+      <div>
+        <p>No tuve la oportunidad de estudiar computación, que es lo que más me gusta. A los 40 años decidí dedicarme igual y aprendí por mi cuenta, haciendo proyectos de verdad.</p>
+        <p>Miro un problema de todos los días, pienso cómo resolverlo con tecnología y lo construyo, desde la primera idea hasta que la gente lo usa.</p>
+        <p class="uso"><b>Trabajo con</b> React Native, Expo, Flutter, Godot, Firebase, JavaScript y GitHub.</p>
+      </div>
     </div>
   </section>
 
   <!-- CONTACTO -->
-  <section id="contacto">
-    <p class="section-label">Contacto</p>
-    <h2 class="section-title">¿Hablamos?</h2>
-    <div class="section-sep"></div>
-    <div class="contact-box">
-      <p>
-        Estoy abierto a colaboraciones, consultas sobre mis proyectos
-        o simplemente charlar sobre ideas de apps para Paraguay.
-      </p>
-      <p class="invite">
-        ¿Tenés una idea, un problema real que resolver, o una necesidad para tu
-        negocio? Escribime — no hace falta que sea un proyecto grande, a veces
-        las mejores apps nacen de un problema chico bien resuelto.
-      </p>
-      <div>
-        <a href="mailto:alannasoft.py@gmail.com" class="contact-email">
-          ✉️ alannasoft.py@gmail.com
-        </a>
-      </div>
-      <a href="mailto:alannasoft.py@gmail.com" class="btn btn-primary">Enviar mensaje</a>
+  <section class="contacto" id="contacto">
+    <div class="caja">
+      <h2>¿Tenés un problema para resolver o una idea de app?</h2>
+      <p>Escribime y lo vemos juntos. No hace falta que sea un proyecto grande.</p>
+      <a class="correo" href="mailto:alannasoft.py@gmail.com">alannasoft.py@gmail.com</a>
     </div>
   </section>
 
 </main>
 
 <footer>
-  <p>Hecho con 💚 desde <span>Arroyos Esteros, Paraguay</span> · AlannaSoft · 2026</p>
+  <div class="caja">
+    <img src="marca/alannasoft-horizontal-fondo-oscuro.svg" width="154" height="26" alt="AlannaSoft">
+    <p>Arroyos y Esteros, Paraguay · Hincha de Olimpia · 2026</p>
+  </div>
 </footer>
 
+<script>
+  // El ñandutí del logo gira como una rueda al bajar por la página.
+  const nanduti = document.getElementById('nanduti');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    addEventListener('scroll', () => { nanduti.style.transform = `rotate(${scrollY * 0.12}deg)`; }, { passive: true });
+  }
+</script>
 </body>
 </html>
