@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pikivoley — Fútvoley paraguayo para tu celular</title>
-<meta name="description" content="Pikivoley: el fútvoley paraguayo en tu celular. Sin manos, solo cabeza, pecho y pies. Elegí tu jugador, recorré las ciudades y ganá la copa. Gratis para Android.">
+<meta name="description" content="Pikivoley: el fútvoley paraguayo en tu celular. Sin manos, solo cabeza, pecho y pies. De 1 contra 1 a 3 contra 3, con 11 jugadores, 21 ciudades y 6 copas. Gratis para Android.">
 <meta name="theme-color" content="#0b1a5a">
 <link rel="icon" href="img/icon_512.png">
 
@@ -88,6 +88,8 @@
   .tarjeta .icono { font-size: 2rem; margin-bottom: .4rem; }
   .tarjeta h3 { font-size: 1.1rem; margin-bottom: .3rem; }
   .tarjeta p { color: #4a5078; font-size: .97rem; }
+  a.tarjeta.enlace { text-decoration: none; border: 2px solid transparent; transition: border-color .2s, transform .2s; }
+  a.tarjeta.enlace:hover, a.tarjeta.enlace:focus-visible { border-color: var(--rojo); transform: translateY(-3px); }
 
   /* ---------- Capturas ---------- */
   .oscura { background: var(--azul); color: #fff; }
@@ -125,13 +127,13 @@
   <div class="caja">
     <img class="logo" src="img/pikivoley_texto.png" alt="Pikivoley">
     <p class="lema">Fútvoley paraguayo</p>
-    <p class="bajada">Sin manos: solo cabeza, pecho y pies. Elegí tu jugador, recorré las ciudades de Paraguay y ganá la copa.</p>
+    <p class="bajada">Sin manos: solo cabeza, pecho y pies. De 1 contra 1 a 3 contra 3, recorré 21 ciudades de Paraguay y ganá todas las copas.</p>
     <div class="botones">
       <span class="boton play apagado" aria-disabled="true">▶ Próximamente en Google Play</span>
       <a class="boton sec" href="#video">Ver el video</a>
       <a class="boton sec" href="camino/">Ver el camino a la copa</a>
     </div>
-    <p class="estado">Juego gratis para Android · en prueba cerrada</p>
+    <p class="estado">Juego gratis para Android · muy pronto en Google Play</p>
   </div>
   <div class="red" aria-hidden="true"></div>
 </header>
@@ -157,9 +159,26 @@
     <p class="sub">Pikivoley está hecho en Paraguay, con el humor y los gritos de la cancha.</p>
     <div class="tarjetas">
       <div class="tarjeta"><div class="icono">⚽</div><h3>Sin manos</h3><p>Se juega con la cabeza, el pecho y los pies, por encima de la red. Simple de aprender, difícil de dominar.</p></div>
-      <div class="tarjeta"><div class="icono">🗺️</div><h3>Camino de ciudades</h3><p>Salí de tu ciudad, ganá partidos y avanzá hasta la copa.</p></div>
-      <div class="tarjeta"><div class="icono">🧑‍🤝‍🧑</div><h3>Elegí y mejorá tu jugador</h3><p>Elegí con quién jugar y juntá monedas para mejorarlo.</p></div>
-      <div class="tarjeta"><div class="icono">📣</div><h3>Con voz y público</h3><p>Gritos de festejo, público que aplaude y un asador que no falta.</p></div>
+      <div class="tarjeta"><div class="icono">🗺️</div><h3>El Camino por 21 ciudades</h3><p>Arrancás en San Pedro y vas abriendo ciudad por ciudad hasta llegar al Chaco. Juntá 60 puntos para conquistar cada una.</p></div>
+      <div class="tarjeta"><div class="icono">🏆</div><h3>6 copas para ganar</h3><p>Copa Norte, Este, Sur, Central y Chaco, con cuartos, semifinal y final. Con las cinco se abre la Copa Paraguay.</p></div>
+      <div class="tarjeta"><div class="icono">🧑‍🤝‍🧑</div><h3>11 jugadores</h3><p>Empezás con Juancito y Turri. A los otros 9 los desbloqueás ganándoles en su ciudad.</p></div>
+      <div class="tarjeta"><div class="icono">🎮</div><h3>De 1 contra 1 a 3 contra 3</h3><p>Contra la computadora, en Fácil, Normal o Difícil. También hay partido Amistoso con todo lo que ya desbloqueaste.</p></div>
+      <div class="tarjeta"><div class="icono">⭐</div><h3>Mejoras y premios</h3><p>Premio diario, desafío del día y logros. Ganá monedas para mejorar la velocidad, el salto y el remate de cada jugador.</p></div>
+      <div class="tarjeta"><div class="icono">📊</div><h3>Ranking</h3><p>Sumá puntos en la tabla de Google Play Games: la general y la de la semana.</p></div>
+      <div class="tarjeta"><div class="icono">📣</div><h3>Con voz y público</h3><p>Frases en guaraní y jopará en cada jugada, público que aplaude y un asador que no falta.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONOCÉ EL JUEGO ================= -->
+<section style="padding-top:0">
+  <div class="caja">
+    <h2>Conocé el juego antes de bajarlo</h2>
+    <p class="sub">Mirá el camino entero, los jugadores y sus ciudades.</p>
+    <div class="tarjetas">
+      <a class="tarjeta enlace" href="camino/"><div class="icono">🗺️</div><h3>Mapa del camino</h3><p>Todas las ciudades, las copas y cuántos partidos ganar en cada etapa.</p></a>
+      <a class="tarjeta enlace" href="camino/personajes.html"><div class="icono">🧑‍🤝‍🧑</div><h3>Jugadores y ciudades</h3><p>La ficha de cada jugador y la cancha de cada ciudad.</p></a>
+      <a class="tarjeta enlace" href="camino/quien-sos.html"><div class="icono">❓</div><h3>¿Qué jugador sos?</h3><p>Pasan los 11 jugadores: pará en el momento justo y fijate cuál te tocó.</p></a>
     </div>
   </div>
 </section>
@@ -170,14 +189,13 @@
     <h2>Así se ve</h2>
     <p class="sub">Tocá una imagen para verla grande.</p>
     <div class="galeria">
-      <button><img loading="lazy" src="img/1_partido_playa.jpg" alt="Partido en la playa"></button>
-      <button><img loading="lazy" src="img/3_partido_noche.jpg" alt="Partido de noche"></button>
-      <button><img loading="lazy" src="img/2_camino_ciudades.jpg" alt="Camino de ciudades"></button>
-      <button><img loading="lazy" src="img/4_copa_central.jpg" alt="La copa"></button>
-      <button><img loading="lazy" src="img/5_elegir_jugador.jpg" alt="Elegir jugador"></button>
-      <button><img loading="lazy" src="img/8_mejorar_jugador.jpg" alt="Mejorar al jugador"></button>
-      <button><img loading="lazy" src="img/6_ganaste.jpg" alt="Pantalla de victoria"></button>
-      <button><img loading="lazy" src="img/7_inicio.jpg" alt="Pantalla de inicio"></button>
+      <button><img loading="lazy" src="img/tienda/1_final_copa_paraguay.jpg" alt="La final de la Copa Paraguay"></button>
+      <button><img loading="lazy" src="img/tienda/2_partido_3vs3.jpg" alt="Partido 3 contra 3"></button>
+      <button><img loading="lazy" src="img/tienda/3_partido_2vs2.jpg" alt="Partido 2 contra 2"></button>
+      <button><img loading="lazy" src="img/tienda/4_partido_1vs1.jpg" alt="Partido 1 contra 1"></button>
+      <button><img loading="lazy" src="img/tienda/5_el_camino.jpg" alt="El Camino por las ciudades"></button>
+      <button><img loading="lazy" src="img/tienda/6_jugadores.jpg" alt="Los 11 jugadores"></button>
+      <button><img loading="lazy" src="img/tienda/7_torneos_y_copas.jpg" alt="Torneos y copas"></button>
     </div>
   </div>
 </section>
@@ -186,7 +204,7 @@
 <section class="descarga" id="descargar">
   <div class="caja">
     <h2>Jugalo en tu Android</h2>
-    <p class="sub" style="margin-inline:auto">Gratis, con anuncios. Estamos terminando la prueba con jugadores antes de publicarlo para todos.</p>
+    <p class="sub" style="margin-inline:auto">Gratis y sin publicidad de otras empresas, con compras opcionales. Se juega sin conexión; el ranking necesita Internet. Ya lo mandamos a Google Play y muy pronto lo vas a poder bajar.</p>
     <div class="botones">
       <span class="boton play apagado" aria-disabled="true">▶ Próximamente en Google Play</span>
     </div>
