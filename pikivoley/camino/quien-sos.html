@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Qué jugador sos?</title>
+<meta name="claude:search" content="Animación vertical 9:16 del juego de fútvoley Pikivoley para grabar la pantalla y subir a TikTok. Pasan los 11 jugadores del juego, uno por segundo, con su nombre, su ciudad y su cancha de fondo, y un cartel que invita a pausar el video para ver cuál te tocó. Tiene velocidad, cantidad de vueltas, orden mezclado, sonido de clic y modo limpio para grabar. Es un video tipo ruleta o sorteo de personajes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+<style>
+html,body{height:100%}
+body{display:flex;flex-direction:column;align-items:center;background:#050b1c}
+.limpio{overflow:hidden}
+.limpio .barra,.limpio .mandos{display:none}
+.escenario{position:relative;height:min(calc(100vh - 170px),177.7vw);aspect-ratio:9/16;overflow:hidden;background:var(--bg);margin-top:12px;border-radius:18px;box-shadow:0 10px 50px rgba(0,0,0,.6);cursor:pointer;user-select:none;-webkit-user-select:none;container-type:size;--c:#2f8fe0}
+.limpio .escenario{height:min(100vh,177.7vw);height:min(100dvh,177.7vw);margin:0;border-radius:0}
+
+/* Fondo: la cancha de la ciudad del jugador */
+.fondo{position:absolute;inset:0;background:#000 center/cover;filter:saturate(1.15) brightness(.55);transform:scale(1.08)}
+.tinte{position:absolute;inset:0;background:linear-gradient(#050b1cee 0,#050b1c55 26%,#050b1c22 50%,#050b1ccc 72%,#050b1cf5 100%);background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--c) 55%,transparent) 0,transparent 55%),linear-gradient(#050b1cee 0,#050b1c55 26%,#050b1c22 50%,#050b1ccc 72%,#050b1cf5 100%)}
+.rayos{position:absolute;left:50%;top:47%;width:150cqh;height:150cqh;margin:-75cqh 0 0 -75cqh;background:repeating-conic-gradient(color-mix(in srgb,var(--c) 30%,transparent) 0 8deg,transparent 8deg 20deg);border-radius:50%;mask:radial-gradient(circle,#000 0,transparent 45%);-webkit-mask:radial-gradient(circle,#000 0,transparent 45%);opacity:.8}
+
+/* Arriba: logo, pregunta y el aviso de pausar */
+.arriba{position:absolute;inset:0 0 auto 0;padding:3.2cqh 5cqw 0;text-align:center}
+.arriba img{width:42cqw;margin:0 auto}
+.preg{font:10cqw/1 "Lilita One",sans-serif;color:var(--oro);text-shadow:0 .6cqw 0 #7a4b00,0 1cqw 3cqw #000;margin-top:1.4cqh}
+.pausa{display:inline-flex;align-items:center;gap:2.4cqw;margin-top:1.6cqh;padding:1.4cqw 4.2cqw;border-radius:999px;background:var(--rojo);font:800 5cqw/1.1 "Nunito",sans-serif;box-shadow:0 1cqw 3cqw rgba(0,0,0,.5);animation:late 1s ease-in-out infinite}
+.pausa i{display:inline-flex;gap:1.1cqw}.pausa i::before,.pausa i::after{content:"";width:1.6cqw;height:4.4cqw;background:#fff;border-radius:.5cqw}
+@keyframes late{50%{transform:scale(1.07)}}
+
+/* Centro: el jugador */
+.jug{position:absolute;left:50%;top:24cqh;height:42cqh;transform:translateX(-50%) scale(var(--pop,1));transform-origin:50% 100%;filter:drop-shadow(0 2cqw 2.4cqw rgba(0,0,0,.65))}
+.sombra{position:absolute;left:50%;top:64.6cqh;width:44cqw;height:3.2cqh;margin-left:-22cqw;border-radius:50%;background:radial-gradient(#000a,transparent 70%)}
+
+/* Abajo: nombre, ciudad y contador */
+.abajo{position:absolute;left:0;right:0;top:67cqh;text-align:center;padding:0 5cqw}
+.nombre{font:15cqw/1 "Lilita One",sans-serif;text-shadow:0 .8cqw 0 #000,0 1.2cqw 4cqw #000;text-shadow:0 .8cqw 0 color-mix(in srgb,var(--c) 70%,#000),0 1.2cqw 4cqw #000;transform:translateY(var(--sube,0))}
+.ciudad{display:inline-flex;align-items:center;gap:1.6cqw;margin-top:1.2cqh;font:800 5.4cqw/1.1 "Nunito",sans-serif;color:var(--soft)}
+.ciudad b{color:var(--ink)}
+.ciudad svg{width:5cqw;height:5cqw;fill:var(--oro);flex:none}
+.puntos{position:absolute;left:0;right:0;top:84cqh;display:flex;justify-content:center;gap:1.8cqw}
+.puntos span{width:2.6cqw;height:2.6cqw;border-radius:50%;background:rgba(255,255,255,.28);transition:background .1s,transform .1s}
+.puntos span.ya{background:var(--oro);transform:scale(1.35)}
+
+/* Pantallas de entrada y salida */
+.capa{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:7cqw;background:radial-gradient(circle at 50% 40%,#1c3a7af0,#050b1cfa);transition:opacity .35s}
+.capa.oculta{opacity:0;pointer-events:none}
+.capa h1{font-size:12cqw;line-height:1}.capa p{font:800 5.2cqw/1.25 "Nunito",sans-serif;margin:3cqh 0 0}
+.capa .oro{color:var(--oro)}
+.capa .logo{width:70cqw;margin:0 auto 4cqh}
+.fila{display:flex;justify-content:center;margin:4cqh 0 1cqh}
+.fila img{height:17cqh;margin:0 -4.2cqw;filter:drop-shadow(0 1cqw 1.5cqw #000)}
+.capa small{display:block;margin-top:3cqh;font:700 4cqw "Nunito",sans-serif;color:var(--soft)}
+
+.mandos{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:12px 16px 18px;max-width:640px}
+.mandos button,.mandos select{min-height:44px;border-radius:999px;border:2px solid var(--borde);background:var(--bg2);color:var(--ink);font:800 16px "Nunito",sans-serif;padding:6px 16px}
+.mandos .prin{background:var(--oro);color:#1b1400;border-color:var(--oro)}
+.mandos button[aria-pressed=true]{background:var(--rojo);border-color:var(--rojo)}
+.mandos p{width:100%;text-align:center;margin:4px 0 0;color:var(--soft);font-size:14px}
+@media (prefers-reduced-motion:reduce){.pausa{animation:none}}
+</style>
+</head>
+<body>
+<header class="barra" style="width:100%"><div class="ancho">
+  <img src="img/logo.webp" alt="Pikivoley" width="168" height="34">
+  <nav><a href="index.html">Mapa</a><a href="personajes.html">Jugadores y ciudades</a><a href="tiktok.html">Video</a><a href="quien-sos.html" aria-current="page">¿Qué jugador sos?</a></nav>
+</div></header>
+
+<div class="escenario" id="esc" aria-label="Animación: ¿Qué jugador sos?">
+  <div class="fondo" id="fondo"></div>
+  <div class="rayos"></div>
+  <div class="tinte"></div>
+  <div class="arriba">
+    <img src="img/logo.webp" alt="Pikivoley">
+    <div class="preg">¿Qué jugador sos?</div>
+    <div class="pausa" id="aviso"><i></i>Pará el video</div>
+  </div>
+  <div class="sombra"></div>
+  <img class="jug" id="jug" alt="">
+  <div class="abajo">
+    <div class="nombre" id="nom"></div>
+    <div class="ciudad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>de <b id="ciu"></b></span></div>
+  </div>
+  <div class="puntos" id="puntos"></div>
+
+  <div class="capa" id="intro"><div>
+    <img class="logo" src="img/logo.webp" alt="Pikivoley">
+    <h1>¿Qué jugador<br>de Pikivoley sos?</h1>
+    <div class="fila" id="fila"></div>
+    <p>Pará el video cuando quieras<br>y fijate <span class="oro">cuál te tocó</span></p>
+    <p class="oro" id="toca">Tocá para empezar</p>
+  </div></div>
+  <div class="capa oculta" id="outro"><div>
+    <h1 class="oro">¿Cuál te tocó?</h1>
+    <p>Contalo en los comentarios</p>
+    <div class="fila" id="fila2"></div>
+    <img class="logo" src="img/logo.webp" alt="Pikivoley" style="width:56cqw;margin:2cqh auto 0">
+    <small>Fútvoley paraguayo · AlannaSoft</small>
+  </div></div>
+</div>
+
+<div class="mandos">
+  <button class="prin" id="play">Empezar</button>
+  <button id="reini">Reiniciar</button>
+  <select id="vel" aria-label="Tiempo de cada jugador"><option value="1.3">1,3 s cada uno</option><option value="1" selected>1 s cada uno</option><option value="0.7">0,7 s cada uno</option><option value="0.5">0,5 s cada uno</option></select>
+  <select id="vueltas" aria-label="Vueltas"><option value="1">1 vuelta</option><option value="2" selected>2 vueltas</option><option value="3">3 vueltas</option></select>
+  <select id="orden" aria-label="Orden"><option value="juego">Orden del juego</option><option value="mezcla">Orden mezclado</option></select>
+  <button id="sonido" aria-pressed="false">Sonido: no</button>
+  <button id="limpio">Modo grabar</button>
+  <p>Modo grabar deja solo el video en pantalla completa. Tocá el video para empezar o pausar. Al final, tocalo o apretá Esc para volver.</p>
+</div>
+
+<script src="datos.js"></script>
+<script src="comun.js"></script>
+<script>
+{
+  const Pk = window.Piki, P = Pk.P;
+  const $ = id => document.getElementById(id);
+  const escena = $('esc');
+
+  // Color de la camiseta de cada jugador (para el brillo de fondo)
+  const COLOR = { juancito: '#2f6fe0', peluche: '#9aa3b5', comando: '#e8e8e8', turri: '#1e5fe0', josecito: '#c0263a', torno: '#2e9e4a',
+    miguelito: '#2048c8', indio: '#d52b1e', taki: '#f2c418', lacolo: '#a98be6', dorita: '#e0337a' };
+  const jugadores = P.jugadores.map(j => ({
+    id: j.id, apodo: j.apodo, ciudad: j.ciudad, color: COLOR[j.id] || '#2f8fe0',
+    img: `img/quien-sos/${j.id}.webp`, cancha: Pk.imgCancha(Pk.ciudadDeJugador(j.id) || 'polideportivo')
+  }));
+  // Precargar todo para que no parpadee al grabar
+  jugadores.forEach(j => { new Image().src = j.img; new Image().src = j.cancha; });
+
+  $('puntos').innerHTML = jugadores.map(() => '<span></span>').join('');
+  const puntos = [...$('puntos').children];
+  const fila = jugadores.map(j => `<img src="${Pk.esc(j.img)}" alt="">`).join('');
+  $('fila').innerHTML = fila; $('fila2').innerHTML = fila;
+
+  const INTRO = 2.2, OUTRO = 4;
+  let lista = [], total = 0, t = 0, corriendo = false, ultimo = 0, paso = 1, ultimoK = null;
+  function mezclar(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const k = Math.floor(Math.random() * (i + 1)); [a[i], a[k]] = [a[k], a[i]]; } return a; }
+  function armar() {
+    paso = +$('vel').value;
+    const v = +$('vueltas').value, mez = $('orden').value === 'mezcla';
+    lista = [];
+    for (let i = 0; i < v; i++) {
+      let r = mez ? mezclar(jugadores) : jugadores.slice();
+      if (mez && lista.length && r[0] === lista[lista.length - 1]) r.push(r.shift());
+      lista.push(...r);
+    }
+    total = INTRO + lista.length * paso + OUTRO;
+  }
+
+  // Sonido de clic al cambiar de jugador (opcional)
+  let audio = null, sonido = false;
+  function clic() {
+    if (!sonido || !audio) return;
+    const o = audio.createOscillator(), g = audio.createGain(), n = audio.currentTime;
+    o.type = 'square'; o.frequency.setValueAtTime(880, n); o.frequency.exponentialRampToValueAtTime(440, n + 0.06);
+    g.gain.setValueAtTime(0.12, n); g.gain.exponentialRampToValueAtTime(0.001, n + 0.08);
+    o.connect(g).connect(audio.destination); o.start(n); o.stop(n + 0.09);
+  }
+
+  function mostrar(j) {
+    escena.style.setProperty('--c', j.color);
+    $('fondo').style.backgroundImage = `url(${j.cancha})`;
+    $('jug').src = j.img; $('jug').alt = j.apodo;
+    $('nom').textContent = j.apodo; $('ciu').textContent = j.ciudad;
+    puntos.forEach((p, i) => p.classList.toggle('ya', i === jugadores.indexOf(j)));
+  }
+
+  // Todo sale de t: pausar o reiniciar es fácil
+  function pintar() {
+    const enIntro = t < INTRO, enOutro = t >= INTRO + lista.length * paso;
+    $('intro').classList.toggle('oculta', !enIntro);
+    $('outro').classList.toggle('oculta', !enOutro);
+    let k = enIntro ? 0 : Math.min(lista.length - 1, Math.floor((t - INTRO) / paso));
+    const clave = enIntro ? 'intro' : k;
+    if (clave !== ultimoK) { mostrar(lista[k]); if (!enIntro && corriendo) clic(); ultimoK = clave; }
+    // Salto corto al entrar cada jugador (dura 0,12 s, así casi todos los cuadros quedan quietos)
+    const d = enIntro ? 1 : (t - INTRO - k * paso);
+    const q = Math.min(1, d / 0.12);
+    escena.style.setProperty('--pop', (0.86 + 0.14 * (1 - (1 - q) ** 3)).toFixed(3));
+    escena.style.setProperty('--sube', ((1 - q) * 6).toFixed(2) + 'cqw');
+  }
+
+  function cuadro(ahora) {
+    if (!corriendo) return;
+    t += Math.min(0.1, (ahora - ultimo) / 1000); ultimo = ahora;
+    if (t >= total) { t = total - 0.001; corriendo = false; botones(); }
+    pintar();
+    if (corriendo) requestAnimationFrame(cuadro);
+  }
+  function play() {
+    if (t <= 0 || t >= total - 0.01) { armar(); t = 0; ultimoK = null; }
+    corriendo = true; ultimo = performance.now(); botones(); requestAnimationFrame(cuadro);
+  }
+  function pausa() { corriendo = false; botones(); }
+  function botones() { $('play').textContent = corriendo ? 'Pausa' : (t > 0 && t < total - 0.01 ? 'Seguir' : 'Empezar'); }
+  function reiniciar() { armar(); t = 0; ultimoK = null; corriendo = false; botones(); pintar(); }
+
+  $('play').addEventListener('click', () => corriendo ? pausa() : play());
+  $('reini').addEventListener('click', reiniciar);
+  ['vel', 'vueltas', 'orden'].forEach(id => $(id).addEventListener('change', reiniciar));
+  $('sonido').addEventListener('click', e => {
+    sonido = !sonido; e.currentTarget.setAttribute('aria-pressed', sonido); e.currentTarget.textContent = 'Sonido: ' + (sonido ? 'sí' : 'no');
+    try { if (sonido && !audio) audio = new (window.AudioContext || window.webkitAudioContext)(); if (audio) audio.resume(); } catch (err) { audio = null; }
+  });
+  $('limpio').addEventListener('click', () => {
+    document.body.classList.add('limpio'); reiniciar();
+    try { document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {}); } catch (e) {}
+  });
+  escena.addEventListener('click', () => {
+    const limpio = document.body.classList.contains('limpio');
+    if (limpio && !corriendo && t >= total - 0.01) { document.body.classList.remove('limpio'); try { document.fullscreenElement && document.exitFullscreen(); } catch (e) {} return; }
+    corriendo ? pausa() : play();
+  });
+  addEventListener('keydown', e => {
+    if (e.key === 'Escape') document.body.classList.remove('limpio');
+    if (e.key === ' ' && e.target === document.body) { e.preventDefault(); corriendo ? pausa() : play(); }
+  });
+
+  armar(); pintar();
+}
+</script>
+</body>
+</html>
