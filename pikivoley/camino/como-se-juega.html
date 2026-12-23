@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo se juega Pikivoley</title>
+<meta name="claude:search" content="Tutorial del juego de fútvoley Pikivoley para celular: los botones de moverse, saltar y pegar con cabeza, pecho y pie, el saque, cómo se gana un punto, los modos de 1 contra 1 a 3 contra 3, el Camino por las ciudades, las copas, las monedas y mejoras y el ranking. Es una guía paso a paso con capturas del juego, en una página oscura con los colores azul, rojo y dorado del juego.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+<style>
+/* Portada */
+.tapa{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center}
+.tapa p{font-size:18px;max-width:58ch;margin:14px 0 0}
+.tapa .oro{color:var(--oro)}
+.salto{display:flex;align-items:flex-end;justify-content:center;height:clamp(200px,30vw,330px);background:radial-gradient(circle at 50% 70%,rgba(255,210,63,.2),transparent 62%)}
+.salto img{height:100%;width:auto;margin-inline:-4%}
+.salto img:nth-child(2){height:82%}
+.indice{display:flex;gap:8px;overflow-x:auto;padding:16px 0 4px;margin-top:6px}
+.indice a{flex:none;min-height:44px;display:inline-flex;align-items:center;padding:8px 16px;border-radius:999px;border:2px solid var(--borde);background:var(--bg2);color:var(--ink);text-decoration:none;font-weight:800}
+.indice a:hover{border-color:var(--oro)}
+
+/* Cada paso */
+.paso{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.num{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--rojo);font:26px/1 "Lilita One",sans-serif;box-shadow:0 4px 0 #7d140c}
+.bajada{color:var(--soft);font-size:17px;margin:6px 0 0;max-width:68ch}
+.dos{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:20px}
+.alt{background:var(--bg2)}
+figure{margin:0}
+/* Las capturas siempre en 16:9, completas (en el celu parado quedan más chicas) */
+figure img,.cap img,img.cap{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}
+.cap{border-radius:16px;overflow:hidden;border:1px solid var(--borde);box-shadow:0 10px 30px rgba(0,0,0,.4)}
+figcaption{font-size:14px;color:var(--soft);margin-top:8px}
+
+/* La captura de los controles, con números encima */
+.marcas{position:relative}
+.marcas b{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:var(--oro);color:#1b1400;display:grid;place-items:center;font:18px/1 "Lilita One",sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.6);border:2px solid #1b1400}
+
+/* Listas numeradas y de puntos */
+.items{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.items li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;background:var(--card);border-radius:14px;padding:12px 14px}
+.items li>span:first-child{width:30px;height:30px;border-radius:50%;background:var(--oro);color:#1b1400;display:grid;place-items:center;font:18px/1 "Lilita One",sans-serif}
+.items li.rojo>span:first-child{background:var(--rojo);color:#fff}
+.items b{color:var(--oro)}
+.items p{margin:0}
+
+/* Recuadro de consejo */
+.ojo{margin-top:16px;border-left:5px solid var(--oro);background:rgba(255,210,63,.1);border-radius:0 14px 14px 0;padding:12px 16px}
+.ojo strong{display:block;font:20px/1.1 "Lilita One",sans-serif;font-weight:400;color:var(--oro);margin-bottom:4px}
+.ojo p{margin:0}
+
+/* Palanca de golpes (modo deslizar) */
+.cruz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,auto);gap:6px;max-width:300px;margin:14px auto 0;text-align:center;font-weight:800}
+.cruz div{background:var(--card);border-radius:12px;padding:10px 4px}
+.cruz .c{background:var(--rojo);border-radius:50%;aspect-ratio:1;display:grid;place-items:center;font-size:13px}
+.cruz .v{background:none}
+
+/* Tarjetas */
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.tar{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--borde);border-radius:18px;padding:16px}
+.tar h3{color:var(--oro)}
+.tar p{margin:8px 0 0}
+
+/* Barras de victorias por dificultad */
+.barras{display:grid;gap:10px;margin-top:14px}
+.barra-d{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;align-items:center}
+.barra-d span{font-weight:800}
+.barra-d .riel{display:flex;gap:4px}
+.barra-d i{flex:1;height:34px;border-radius:8px;background:var(--rojo);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:14px}
+.barra-d.f i{background:#1e9e4a}.barra-d.d i{background:#a86a00}
+
+/* Estrellas */
+.estrellas{display:grid;gap:8px;margin-top:14px}
+.estrellas div{display:grid;grid-template-columns:86px minmax(0,1fr);gap:10px;align-items:center;background:var(--card);border-radius:12px;padding:10px 12px}
+.estrellas em{font-style:normal;color:var(--oro);font-size:22px;letter-spacing:2px}
+
+/* Copa: tres rondas */
+.rondas{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.rondas div{flex:1 1 90px;background:var(--card);border-radius:14px;padding:12px;text-align:center;font-weight:800}
+.rondas div:last-child{background:var(--oro);color:#1b1400}
+
+/* Tablas */
+.tabla{width:100%;border-collapse:collapse;margin-top:14px;font-size:16px}
+.tabla td{padding:10px 12px;border-bottom:1px solid var(--borde)}
+.tabla td:last-child{text-align:right;font-weight:800;color:var(--oro);white-space:nowrap}
+.tabla tr:last-child td{border-bottom:0}
+.caja-t{background:var(--card);border-radius:16px;padding:4px 8px}
+
+/* Ajustes */
+.ajustes{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:18px}
+.ajustes div{background:var(--card);border-radius:14px;padding:12px 14px}
+.pill{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--bg);border:2px solid var(--borde);font-weight:800;font-size:15px;margin-bottom:6px}
+.ajustes p{margin:0;color:var(--soft)}
+
+/* Final */
+.final{text-align:center}
+.final .botones{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.final a,.final span{min-height:48px;display:inline-flex;align-items:center;padding:10px 22px;border-radius:999px;font-weight:800;text-decoration:none}
+.final span{background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.4);color:#fff}
+.final a{background:var(--oro);color:#1b1400}
+.final a.sec{background:none;border:2px solid var(--borde);color:var(--ink)}
+
+@media(max-width:820px){.tapa,.dos{grid-template-columns:minmax(0,1fr)}.tres{grid-template-columns:minmax(0,1fr)}.salto{height:200px}}
+@media(max-width:420px){.marcas b{width:24px;height:24px;margin:-12px 0 0 -12px;font-size:15px}}
+</style>
+</head>
+<body>
+<header class="barra"><div class="ancho">
+  <img src="img/logo.webp" alt="Pikivoley" width="168" height="34">
+  <nav><a href="como-se-juega.html" aria-current="page">Cómo se juega</a><a href="index.html">Mapa</a><a href="personajes.html">Jugadores y ciudades</a><a href="tiktok.html">Video</a><a href="quien-sos.html">¿Qué jugador sos?</a></nav>
+</div></header>
+
+<main>
+<section class="band"><div class="ancho">
+  <div class="tapa">
+    <div>
+      <h1>Cómo se juega Pikivoley</h1>
+      <p>Es el fútvoley de siempre: <span class="oro">se juega sin manos</span>. Pasás la pelota por encima de la red con la cabeza, el pecho o el pie, y gana el primero que llega a <span class="oro">12 puntos</span>.</p>
+      <p>Acá tenés todo, paso a paso: los botones, las reglas, el Camino, las copas y cómo mejorar a tu jugador.</p>
+    </div>
+    <div class="salto" aria-hidden="true">
+      <img src="img/jugadores/juancito_cabezazo.webp" alt="">
+      <img src="img/jugadores/turri_patada.webp" alt="">
+    </div>
+  </div>
+  <nav class="indice" aria-label="Partes del tutorial">
+    <a href="#controles">1. Los botones</a><a href="#saque">2. El saque</a><a href="#puntos">3. Los puntos</a><a href="#modos">4. Cómo jugar</a><a href="#camino">5. El Camino</a><a href="#copas">6. Las copas</a><a href="#monedas">7. Monedas</a><a href="#ranking">8. Ranking</a><a href="#ajustes">9. Ajustes</a>
+  </nav>
+</div></section>
+
+<!-- 1. CONTROLES -->
+<section class="band alt" id="controles"><div class="ancho">
+  <div class="paso"><span class="num">1</span><h2>Los botones</h2></div>
+  <p class="bajada">Con el celular acostado: a la izquierda te movés y saltás, a la derecha pegás.</p>
+  <div class="dos">
+    <figure>
+      <div class="marcas cap">
+        <img src="../img/tienda/4_partido_1vs1.jpg" alt="Partido 1 contra 1 con los botones en pantalla" width="1280" height="720">
+        <b style="left:12.6%;top:59%">1</b>
+        <b style="left:7.5%;top:35%">2</b>
+        <b style="left:76%;top:49%">3</b>
+        <b style="left:15%;top:4%">4</b>
+        <b style="left:80%;top:4%">5</b>
+      </div>
+      <figcaption>Un partido de 1 contra 1 en la cancha de Encarnación.</figcaption>
+    </figure>
+    <ol class="items">
+      <li><span>1</span><p><b>Flechas:</b> te movés a los costados. Para correr, tocá dos veces rápido una flecha y dejala apretada.</p></li>
+      <li><span>2</span><p><b>Flecha de arriba:</b> saltás.</p></li>
+      <li><span>3</span><p><b>Cabeza, Pecho y Pie:</b> los tres golpes. Pie es el más fuerte y el que más lejos llega.</p></li>
+      <li><span>4</span><p><b>Atrás y pausa:</b> para salir o frenar el partido.</p></li>
+      <li><span>5</span><p><b>Elegir y Escuchar:</b> ponés tu propia música del celular mientras jugás, hasta 10 canciones.</p></li>
+    </ol>
+  </div>
+  <div class="ojo"><strong>Apuntá con la flecha</strong><p>Cuando pegás con Cabeza o Pie, si tenés apretada la flecha hacia la red la pelota va más lejos. Con la flecha para atrás, queda corta.</p></div>
+
+  <div class="dos">
+    <div>
+      <h3>¿Preferís deslizar el dedo?</h3>
+      <p>En el inicio tocá <b>Mover: Botones</b> para cambiarlo a <b>Mover: Deslizar</b>. Así se juega:</p>
+      <ul class="items">
+        <li class="rojo"><span>◀</span><p><b>Mitad izquierda:</b> apoyá el dedo donde quieras y deslizalo a los costados para caminar, o hacia arriba para saltar.</p></li>
+        <li class="rojo"><span>▶</span><p><b>Mitad derecha:</b> apoyá el dedo y deslizalo hacia el golpe que querés, como en el dibujo.</p></li>
+      </ul>
+    </div>
+    <div class="cruz" aria-label="Hacia dónde deslizar para cada golpe">
+      <div class="v"></div><div>Pecho ↑</div><div class="v"></div>
+      <div>← Levantar</div><div class="c">tu dedo</div><div>Cabeza →</div>
+      <div class="v"></div><div>Pie ↓</div><div class="v"></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 2. SAQUE -->
+<section class="band" id="saque"><div class="ancho">
+  <div class="paso"><span class="num">2</span><h2>El saque</h2></div>
+  <div class="dos">
+    <ol class="items">
+      <li><span>1</span><p>Cuando aparece el aviso, <b>tocá Pie</b> para sacar. Tenés que estar con los pies en el piso.</p></li>
+      <li><span>2</span><p>Saca el que <b>ganó el punto anterior</b>. El primer saque del partido es tuyo.</p></li>
+    </ol>
+    <div class="ojo" style="margin-top:0"><strong>Saque con potencia</strong><p>Si tenés un pack de la Tienda, mantené apretado Pie: una marca avanza por la cancha del rival. Soltá y la pelota cae ahí. Si la marca se pone roja, la pelota sale afuera.</p></div>
+  </div>
+</div></section>
+
+<!-- 3. PUNTOS -->
+<section class="band alt" id="puntos"><div class="ancho">
+  <div class="paso"><span class="num">3</span><h2>Cómo se gana un punto</h2></div>
+  <p class="bajada">Gana el partido el primero que llega a 12 puntos.</p>
+  <div class="dos">
+    <ul class="items">
+      <li><span>✓</span><p><b>Cae en el piso del rival:</b> punto para vos.</p></li>
+      <li class="rojo"><span>✗</span><p><b>Cae en tu piso:</b> punto para el rival.</p></li>
+      <li class="rojo"><span>✗</span><p><b>Sale por un costado:</b> punto para el equipo contrario al último que la tocó. Si te rebota en el cuerpo, también cuenta como que la tocaste.</p></li>
+      <li class="rojo"><span>✗</span><p><b>Pasa por debajo de la red:</b> es falta, y el punto es del otro equipo.</p></li>
+    </ul>
+    <figure>
+      <img class="cap" src="../img/tienda/3_partido_2vs2.jpg" alt="Partido 2 contra 2" width="1280" height="720" loading="lazy">
+      <figcaption>En 2 contra 2 y 3 contra 3 tus compañeros los maneja la compu.</figcaption>
+    </figure>
+  </div>
+  <div class="tres">
+    <div class="tar"><h3>1 contra 1</h3><p>Podés tocar la pelota las veces que quieras antes de pasarla.</p></div>
+    <div class="tar"><h3>2 y 3 contra 3</h3><p>Cada equipo tiene <b>3 toques como máximo</b>, y nadie puede tocarla dos veces seguidas. Si pasa, es falta.</p></div>
+    <div class="tar"><h3>La levantada</h3><p>En equipo, si tocás <b>Pecho sin apretar la flecha hacia la red</b>, la pelota sube derecha para que tu compañero remate.</p></div>
+  </div>
+</div></section>
+
+<!-- 4. MODOS -->
+<section class="band" id="modos"><div class="ancho">
+  <div class="paso"><span class="num">4</span><h2>Elegí cómo jugar</h2></div>
+  <p class="bajada">En la pantalla de inicio elegís el modo (1 contra 1, 2 contra 2 o 3 contra 3) y la dificultad (Fácil, Normal o Difícil). Abajo tenés tres botones:</p>
+  <div class="tres">
+    <div class="tar"><h3>JUGAR</h3><p>Es el Camino por las ciudades. Elegís tu jugador, después la ciudad y la dificultad, y a la cancha.</p></div>
+    <div class="tar"><h3>Amistoso</h3><p>Un partido libre con todo lo que ya desbloqueaste. Elegís tu jugador y la cancha.</p></div>
+    <div class="tar"><h3>Torneos y copas</h3><p>Se enciende cuando abrís tu primera copa en el Camino.</p></div>
+  </div>
+</div></section>
+
+<!-- 5. CAMINO -->
+<section class="band alt" id="camino"><div class="ancho">
+  <div class="paso"><span class="num">5</span><h2>El Camino por 21 ciudades</h2></div>
+  <p class="bajada">Arrancás en San Pedro y vas abriendo las ciudades de a una, hasta Fuerte Olimpo. Cada ciudad tiene un rival que juega de local.</p>
+  <div class="dos">
+    <figure>
+      <img class="cap" src="../img/tienda/5_el_camino.jpg" alt="La pantalla del Camino con las ciudades" width="1280" height="720" loading="lazy">
+      <figcaption>Arriba elegís la dificultad: cuanto más difícil, más puntos da cada victoria.</figcaption>
+    </figure>
+    <div>
+      <h3>Juntá 60 puntos para conquistar la ciudad</h3>
+      <div class="barras" aria-label="Victorias que hacen falta según la dificultad">
+        <div class="barra-d f"><span>Fácil +12</span><div class="riel"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></div></div>
+        <div class="barra-d"><span>Normal +15</span><div class="riel"><i>1</i><i>2</i><i>3</i><i>4</i><i style="visibility:hidden"></i></div></div>
+        <div class="barra-d d"><span>Difícil +20</span><div class="riel"><i>1</i><i>2</i><i>3</i><i style="visibility:hidden"></i><i style="visibility:hidden"></i></div></div>
+      </div>
+      <p class="suave" style="margin:8px 0 0">Son 5 victorias en Fácil, 4 en Normal o 3 en Difícil. Podés mezclar dificultades.</p>
+      <h3 style="margin-top:20px">Las estrellas</h3>
+      <div class="estrellas">
+        <div><em>★</em><span>Ganaste en esa ciudad.</span></div>
+        <div><em>★★</em><span>Ganaste recibiendo 5 puntos o menos.</span></div>
+        <div><em>★★★</em><span>Ganaste 12 a 0.</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="tres">
+    <div class="tar"><h3>Se abre la siguiente</h3><p>Al conquistar una ciudad se abre la que sigue en el camino, con su pelota nueva.</p></div>
+    <div class="tar"><h3>Sumás un jugador</h3><p>El rival de esa ciudad pasa a tu equipo. Empezás con Juancito y Turri, y así llegás a los 11.</p></div>
+    <div class="tar"><h3>Se abre la copa</h3><p>Cuando conquistás todas las ciudades de una región, se abre su copa.</p></div>
+  </div>
+  <p style="margin-top:18px"><a href="index.html">Ver el mapa del camino con todas las ciudades</a></p>
+</div></section>
+
+<!-- 6. COPAS -->
+<section class="band" id="copas"><div class="ancho">
+  <div class="paso"><span class="num">6</span><h2>Torneos y copas</h2></div>
+  <p class="bajada">Hay una copa por región: Norte, Este, Sur, Central y Chaco. Si ganás las cinco, se abre la Copa Paraguay.</p>
+  <div class="dos">
+    <div>
+      <h3>Tres partidos seguidos</h3>
+      <div class="rondas"><div>Cuartos</div><div>Semifinal</div><div>Final</div></div>
+      <ul class="items" style="margin-top:14px">
+        <li><span>!</span><p>Si perdés un partido quedás afuera, pero la podés volver a jugar cuando quieras, sin límite.</p></li>
+        <li><span>!</span><p>En las copas la dificultad no la elegís vos: la pone cada ronda.</p></li>
+        <li><span>★</span><p>Cada copa que ganás te da su pelota.</p></li>
+      </ul>
+    </div>
+    <figure>
+      <img class="cap" src="../img/tienda/7_torneos_y_copas.jpg" alt="La pantalla de Torneos y copas" width="1280" height="720" loading="lazy">
+      <figcaption>Las copas cerradas te dicen qué ciudades te faltan.</figcaption>
+    </figure>
+  </div>
+</div></section>
+
+<!-- 7. MONEDAS -->
+<section class="band alt" id="monedas"><div class="ancho">
+  <div class="paso"><span class="num">7</span><h2>Monedas y mejoras</h2></div>
+  <p class="bajada">Con las monedas mejorás a tus jugadores. Cada jugador tiene sus propias mejoras.</p>
+  <div class="dos">
+    <div>
+      <h3>Cómo se ganan</h3>
+      <div class="caja-t">
+        <table class="tabla">
+          <tr><td>Ganar una copa por primera vez</td><td>100</td></tr>
+          <tr><td>Ganar de nuevo una copa</td><td>30</td></tr>
+          <tr><td>Conquistar una ciudad por primera vez</td><td>15</td></tr>
+          <tr><td>Cada estrella nueva</td><td>5</td></tr>
+          <tr><td>Victoria que suma puntos en una ciudad</td><td>5</td></tr>
+          <tr><td>Ganar cuartos o semifinal de una copa</td><td>5</td></tr>
+          <tr><td>Repetir una victoria o ganar un Amistoso (hasta 20 por día)</td><td>2</td></tr>
+        </table>
+      </div>
+      <h3 style="margin-top:20px">El botón Hoy</h3>
+      <ul class="items" style="margin-top:10px">
+        <li><span>1</span><p><b>Premio diario:</b> entrá todos los días a cobrarlo. Va de 10 a 60 monedas en 7 días seguidos.</p></li>
+        <li><span>2</span><p><b>Desafío del día:</b> por ejemplo, ganar un partido en Difícil. Da de 15 a 40 monedas y se cobra solo cuando lo cumplís.</p></li>
+      </ul>
+    </div>
+    <div>
+      <figure>
+        <img class="cap" src="../img/8_mejorar_jugador.jpg" alt="Pantalla para mejorar la velocidad, el salto y el remate" width="1280" height="720" loading="lazy">
+        <figcaption>Se abre desde Elegir jugador, con el botón Mejorar, o desde Mi perfil.</figcaption>
+      </figure>
+      <ul class="items" style="margin-top:14px">
+        <li><span>⚡</span><p><b>Velocidad:</b> caminás y corrés más rápido.</p></li>
+        <li><span>⇧</span><p><b>Salto:</b> saltás más alto.</p></li>
+        <li><span>●</span><p><b>Remate:</b> tus golpes salen más fuertes.</p></li>
+      </ul>
+      <p class="suave" style="margin:10px 0 0">Cada nivel sube un 3%, hasta 5 niveles. Cuestan 30, 60, 100, 150 y 220 monedas.</p>
+    </div>
+  </div>
+  <div class="ojo"><strong>Más cosas para juntar</strong><p>En <b>Pelota</b> elegís con qué pelota jugar, y en <b>Mi perfil</b> ves tus logros, como Partido perfecto (ganar 12 a 0) o Leyenda del piki (10 victorias en Difícil).</p></div>
+</div></section>
+
+<!-- 8. RANKING -->
+<section class="band" id="ranking"><div class="ancho">
+  <div class="paso"><span class="num">8</span><h2>El ranking</h2></div>
+  <p class="bajada">Cada partido contra la máquina suma puntos de ranking. Para aparecer en las tablas, tocá <b>Ranking</b> y entrá con tu cuenta de Play Games. Hay dos tablas: la total y la de la semana, que vuelve a cero cada domingo a las 4 de la mañana, hora de Paraguay.</p>
+  <div class="dos">
+    <div class="caja-t">
+      <table class="tabla">
+        <tr><td>Ganar en Difícil</td><td>+35</td></tr>
+        <tr><td>Ganar en Normal</td><td>+20</td></tr>
+        <tr><td>Ganar en Fácil (solo las primeras 10 del día)</td><td>+10</td></tr>
+        <tr><td>Extra si ganás en 3 contra 3</td><td>+5</td></tr>
+        <tr><td>Extra si ganás 12 a 0</td><td>+10</td></tr>
+        <tr><td>Perder un partido jugado entero</td><td>+2</td></tr>
+        <tr><td>Abandonar el partido</td><td>0</td></tr>
+      </table>
+    </div>
+    <div>
+      <div class="ojo" style="margin-top:0"><strong>La racha</strong><p>Desde la tercera victoria seguida sumás un extra: +5, después +10, +15, hasta +25 por partido. Si perdés o abandonás, la racha vuelve a cero.</p></div>
+      <div class="ojo"><strong>Las copas</strong><p>Ganar la final de una copa regional da +50 más, y la Copa Paraguay da +100.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 9. AJUSTES -->
+<section class="band alt" id="ajustes"><div class="ancho">
+  <div class="paso"><span class="num">9</span><h2>Los ajustes del inicio</h2></div>
+  <div class="ajustes">
+    <div><span class="pill">?</span><p>Vuelve a mostrar la guía de cómo se juega.</p></div>
+    <div><span class="pill">Voces: Sí</span><p>Prende o apaga los gritos y las frases en guaraní y jopará.</p></div>
+    <div><span class="pill">Música: Sí</span><p>Prende o apaga la música del juego.</p></div>
+    <div><span class="pill">Mover: Botones</span><p>Cambia entre botones y deslizar el dedo.</p></div>
+    <div><span class="pill">Lista: entera</span><p>Cuánto suena cada canción de tu música: entera, 1, 2 o 3 minutos.</p></div>
+    <div><span class="pill">Mi perfil</span><p>Tu nombre y apodo, tus monedas, pelotas, mejoras y logros.</p></div>
+  </div>
+</div></section>
+
+<section class="band final"><div class="ancho">
+  <h2>¡A jugar!</h2>
+  <p class="bajada" style="margin-inline:auto">Arrancá en San Pedro con Juancito o Turri y llegá hasta la Copa Paraguay.</p>
+  <div class="botones">
+    <span aria-disabled="true">▶ Próximamente en Google Play</span>
+    <a href="index.html">Ver el mapa del camino</a>
+    <a class="sec" href="../">Página del juego</a>
+  </div>
+</div></section>
+</main>
+
+<footer class="band pie">Pikivoley, un juego de AlannaSoft hecho en Paraguay. Datos sacados del juego.</footer>
+</body>
+</html>
