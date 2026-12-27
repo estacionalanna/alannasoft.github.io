@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo bajar Pikivoley</title>
+<meta name="claude:search" content="Tutorial animado para bajar el juego de fútvoley Pikivoley en un celular Android: un celu dibujado muestra cómo tocar el botón de la tienda, tocar Instalar, esperar la descarga y tocar Abrir. Tiene un botón grande que lleva directo al juego en la tienda, un código QR para abrirlo desde la compu y un modo para grabar la pantalla en vertical.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+<style>
+.tapa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:clamp(20px,4vw,56px);align-items:center}
+.tapa p{font-size:18px;max-width:52ch;margin:14px 0 0}
+.oro{color:var(--oro)}
+.grande{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:64px;margin-top:22px;padding:14px 30px;border-radius:999px;background:var(--oro);color:#1b1400;font:26px/1 "Lilita One",sans-serif;text-decoration:none;box-shadow:0 6px 0 var(--oro2),0 12px 30px rgba(255,210,63,.3);animation:late 1.6s ease-in-out infinite}
+.grande:active{transform:translateY(4px);box-shadow:0 2px 0 var(--oro2)}
+@keyframes late{50%{transform:scale(1.04)}}
+.chica{font-size:15px;color:var(--soft);margin-top:12px}
+
+/* El celu animado */
+.zona{display:flex;flex-direction:column;align-items:center;gap:12px}
+.celu{position:relative;width:min(300px,78vw);aspect-ratio:9/18.5;border-radius:38px;background:#050b1c;border:10px solid #1c2c55;box-shadow:0 0 0 2px #34477d,0 24px 60px rgba(0,0,0,.6);overflow:hidden;container-type:size;cursor:pointer}
+.celu::before{content:"";position:absolute;top:1.6cqh;left:50%;width:26cqw;height:2.4cqh;margin-left:-13cqw;border-radius:99px;background:#000;z-index:9}
+.esc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:9cqh 7cqw 6cqh;opacity:0;transition:opacity .35s}
+.esc.ver{opacity:1}
+/* 1: esta web */
+.e1{background:linear-gradient(#10224a,#0a1733)}
+.e1 img.lg{width:70cqw}
+.e1 .t{font:7cqw/1.1 "Lilita One",sans-serif;margin:3cqh 0 4cqh}
+.e1 .bt{background:var(--oro);color:#1b1400;border-radius:99px;padding:3cqh 6cqw;font:6.4cqw/1 "Lilita One",sans-serif;box-shadow:0 .8cqh 0 var(--oro2)}
+/* 2 a 4: la tienda, dibujada */
+.tienda{background:#f4f6ff;color:#14203f;justify-content:flex-start;padding-top:11cqh;text-align:left}
+.tienda .fila{display:flex;gap:4cqw;align-items:center;width:100%}
+.tienda .ic{width:24cqw;height:24cqw;border-radius:5cqw;box-shadow:0 1cqh 2cqh rgba(0,0,0,.2);flex:none}
+.tienda b{display:block;font:6.4cqw/1.1 "Lilita One",sans-serif;color:#0a1733}
+.tienda small{display:block;font:700 4.2cqw/1.3 "Nunito",sans-serif;color:#4a5683}
+.tienda .datos{display:flex;justify-content:space-around;width:100%;margin:4cqh 0;font:800 3.8cqw/1.3 "Nunito",sans-serif;color:#4a5683;text-align:center}
+.tienda .datos span{display:block;font-size:4.6cqw;color:#0a1733}
+.accion{width:100%;border-radius:3cqw;background:var(--rojo);color:#fff;text-align:center;padding:2.6cqh 0;font:800 5.4cqw/1 "Nunito",sans-serif}
+.barra-b{width:100%;height:2.2cqh;border-radius:99px;background:#d8ddef;overflow:hidden;margin-top:2cqh}
+.barra-b i{display:block;height:100%;width:0;background:var(--rojo);border-radius:99px}
+.pct{font:800 4.4cqw "Nunito",sans-serif;color:#4a5683;margin-top:1.4cqh}
+.fotos{display:flex;gap:2cqw;width:100%;margin-top:4cqh;overflow:hidden}
+.fotos img{width:60cqw;flex:none;border-radius:2.4cqw}
+/* 5: el juego */
+.e5{background:radial-gradient(circle at 50% 40%,#1c3a7a,#050b1c)}
+.e5 img.lg{width:74cqw}
+.e5 .jugs{display:flex;justify-content:center;height:40cqh;margin-top:3cqh}
+.e5 .jugs img{height:100%;width:auto;margin:0 -6cqw}
+.e5 .t{font:9cqw/1 "Lilita One",sans-serif;color:var(--oro);margin-top:2cqh;text-shadow:0 .6cqh 0 #7a4b00}
+/* El dedo */
+.dedo{position:absolute;z-index:8;width:16cqw;height:16cqw;margin:-8cqw 0 0 -8cqw;border-radius:50%;background:rgba(255,255,255,.55);border:.8cqw solid #fff;box-shadow:0 0 0 0 rgba(255,255,255,.7);opacity:0;transition:left .6s ease,top .6s ease,opacity .3s}
+.dedo.toca{animation:toque .5s ease-out}
+@keyframes toque{0%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,255,255,.7)}50%{transform:scale(.8)}100%{transform:scale(1);box-shadow:0 0 0 6cqw rgba(255,255,255,0)}}
+/* Texto debajo del celu */
+.paso-t{min-height:64px;text-align:center;font:24px/1.15 "Lilita One",sans-serif;max-width:320px}
+.paso-t span{color:var(--oro)}
+.puntos{display:flex;gap:8px}
+.puntos i{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.25);transition:background .2s}
+.puntos i.ya{background:var(--oro)}
+.mandos{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.mandos button{min-height:44px;border-radius:999px;border:2px solid var(--borde);background:var(--bg2);font-weight:800;padding:6px 16px}
+
+/* Pasos fijos */
+.pasos{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.pasos li{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--borde);border-radius:18px;padding:16px}
+.pasos b{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--rojo);font:24px/1 "Lilita One",sans-serif;box-shadow:0 4px 0 #7d140c;margin-bottom:10px}
+.pasos h3{color:var(--oro)}
+.pasos p{margin:6px 0 0}
+.saber{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:18px}
+.saber div{background:var(--bg2);border:1px solid var(--borde);border-radius:16px;padding:14px 16px}
+.saber h3{font-size:20px}
+.saber p{margin:6px 0 0;color:var(--soft)}
+.qr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;background:var(--bg2);border:1px solid var(--borde);border-radius:20px;padding:18px;margin-top:18px}
+#qr{background:#fff;padding:10px;border-radius:12px;width:168px;height:168px}
+#qr img,#qr canvas{width:148px;height:148px}
+
+/* Modo grabar: solo el celu, grande y centrado */
+.limpio{overflow:hidden}
+.limpio .barra,.limpio .no-grabar,.limpio footer,.limpio .mandos,.limpio .tapa>div:first-child{display:none}
+.limpio .band{padding:0}
+.limpio .zona{position:fixed;inset:0;justify-content:center;background:var(--bg);z-index:50}
+.limpio .celu{width:min(84vw,calc((100dvh - 150px)/2.06))}
+
+@media(max-width:860px){.tapa{grid-template-columns:minmax(0,1fr);text-align:center}.tapa p{margin-inline:auto}.pasos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.pasos{grid-template-columns:minmax(0,1fr)}.qr{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}}
+@media (prefers-reduced-motion:reduce){.grande{animation:none}}
+</style>
+</head>
+<body>
+<header class="barra"><div class="ancho">
+  <img src="img/logo.webp" alt="Pikivoley" width="168" height="34">
+  <nav><a href="descargar.html" aria-current="page">Cómo bajarlo</a><a href="como-se-juega.html">Cómo se juega</a><a href="index.html">Mapa</a><a href="personajes.html">Jugadores y ciudades</a><a href="tiktok.html">Video</a><a href="quien-sos.html">¿Qué jugador sos?</a></nav>
+</div></header>
+
+<main>
+<section class="band"><div class="ancho tapa">
+  <div>
+    <h1>Cómo bajar Pikivoley en tu celu</h1>
+    <p>Es <span class="oro">gratis</span> y se baja en un minuto. Tocá el botón de abajo: te lleva directo al juego en Google Play.</p>
+    <a class="grande" href="https://play.google.com/store/apps/details?id=com.alannasoft.pikivoley">▶ Bajalo en Google Play</a>
+    <p class="chica">Para celulares Android. En la tienda se llama <b>Pikivoley: Fútvoley Paraguayo</b>, de <b>alannasoftpy</b>.</p>
+  </div>
+  <div class="zona">
+    <div class="celu" id="celu" role="img" aria-label="Animación: cómo bajar Pikivoley en 4 pasos">
+      <div class="esc e1" data-n="0">
+        <img class="lg" src="img/logo.webp" alt="">
+        <div class="t">Fútvoley paraguayo</div>
+        <div class="bt" id="b1">▶ Bajalo en Google Play</div>
+      </div>
+      <div class="esc tienda" data-n="1">
+        <div class="fila"><img class="ic" src="img/icono.png" alt=""><div><b>Pikivoley: Fútvoley Paraguayo</b><small>alannasoftpy</small><small>Compras dentro del juego</small></div></div>
+        <div class="datos"><div><span>Gratis</span>sin anuncios</div><div><span>Android</span>celulares</div></div>
+        <div class="accion" id="b2">Instalar</div>
+        <div class="fotos"><img src="../img/tienda/4_partido_1vs1.jpg" alt=""><img src="../img/tienda/5_el_camino.jpg" alt=""></div>
+      </div>
+      <div class="esc tienda" data-n="2">
+        <div class="fila"><img class="ic" src="img/icono.png" alt=""><div><b>Pikivoley: Fútvoley Paraguayo</b><small>alannasoftpy</small></div></div>
+        <div class="barra-b"><i id="carga"></i></div>
+        <div class="pct" id="pct">Bajando… 0%</div>
+        <div class="fotos"><img src="../img/tienda/4_partido_1vs1.jpg" alt=""><img src="../img/tienda/5_el_camino.jpg" alt=""></div>
+      </div>
+      <div class="esc tienda" data-n="3">
+        <div class="fila"><img class="ic" src="img/icono.png" alt=""><div><b>Pikivoley: Fútvoley Paraguayo</b><small>alannasoftpy</small><small>¡Ya está instalado!</small></div></div>
+        <div class="datos"><div><span>Listo</span>en tu celu</div></div>
+        <div class="accion" id="b4">Abrir</div>
+        <div class="fotos"><img src="../img/tienda/4_partido_1vs1.jpg" alt=""><img src="../img/tienda/5_el_camino.jpg" alt=""></div>
+      </div>
+      <div class="esc e5" data-n="4">
+        <img class="lg" src="img/logo.webp" alt="">
+        <div class="jugs"><img src="img/jugadores/juancito_festejo.webp" alt=""><img src="img/jugadores/turri_festejo.webp" alt=""></div>
+        <div class="t">¡A jugar!</div>
+      </div>
+      <div class="dedo" id="dedo"></div>
+    </div>
+    <div class="paso-t" id="texto" aria-live="polite"></div>
+    <div class="puntos" id="puntos"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="mandos">
+      <button id="pausa" aria-pressed="false">Pausar</button>
+      <button id="grabar">Modo grabar</button>
+    </div>
+  </div>
+</div></section>
+
+<section class="band no-grabar" style="padding-top:0"><div class="ancho">
+  <h2>Paso a paso</h2>
+  <ol class="pasos">
+    <li><b>1</b><h3>Tocá el botón</h3><p>Tocá <span class="oro">Bajalo en Google Play</span>, acá en esta página.</p></li>
+    <li><b>2</b><h3>Tocá Instalar</h3><p>Se abre el juego en la tienda. Tocá el botón Instalar.</p></li>
+    <li><b>3</b><h3>Esperá</h3><p>Se baja solo. Si tenés poco internet, conectate al wifi.</p></li>
+    <li><b>4</b><h3>Tocá Abrir</h3><p>Cuando termina, tocá Abrir. El juego queda también en tu pantalla de inicio.</p></li>
+  </ol>
+  <div class="saber">
+    <div><h3>Gratis y sin anuncios</h3><p>No tiene publicidad de otras empresas. Hay compras opcionales dentro del juego.</p></div>
+    <div><h3>Tu cuenta de Google</h3><p>Si la tienda te pide entrar, usá tu propia cuenta de Google, la misma del celu.</p></div>
+    <div><h3>Solo Android</h3><p>Por ahora es para celulares Android. Todavía no está para iPhone.</p></div>
+    <div><h3>Usá el botón</h3><p>Entrá siempre por el botón de esta página, así llegás directo al juego.</p></div>
+  </div>
+  <div class="qr">
+    <div id="qr" aria-label="Código QR que abre Pikivoley en Google Play"></div>
+    <div><h3>¿Estás en la compu?</h3><p class="suave" style="margin:6px 0 0">Apuntá la cámara del celu a este código y se abre Pikivoley en la tienda.</p></div>
+  </div>
+  <p style="margin-top:20px"><a href="como-se-juega.html">Después mirá cómo se juega</a></p>
+</div></section>
+</main>
+
+<footer class="band pie">Pikivoley, un juego de AlannaSoft hecho en Paraguay.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const celu = $('celu'), dedo = $('dedo'), texto = $('texto');
+  const escenas = [...celu.querySelectorAll('.esc')];
+  const puntos = [...$('puntos').children];
+  const pasos = [
+    {t:'<span>1.</span> Tocá el botón', toca:'b1', dura:2600},
+    {t:'<span>2.</span> Tocá Instalar', toca:'b2', dura:2600},
+    {t:'<span>3.</span> Esperá que se baje', carga:true, dura:3200},
+    {t:'<span>4.</span> Tocá Abrir', toca:'b4', dura:2600},
+    {t:'<span>¡Listo!</span> A jugar', dura:2600}
+  ];
+  let n = 0, timer = null, pausado = false, cargaId = null;
+
+  // Pone el dedo en el centro de un botón (en % del celu) y lo "toca"
+  function tocar(id){
+    const b = $(id), c = celu.getBoundingClientRect(), r = b.getBoundingClientRect();
+    dedo.style.left = ((r.left + r.width/2 - c.left) / c.width * 100) + '%';
+    dedo.style.top = ((r.top + r.height/2 - c.top) / c.height * 100 + 12) + '%';
+    dedo.style.opacity = 1;
+    setTimeout(() => {
+      dedo.style.top = ((r.top + r.height/2 - c.top) / c.height * 100) + '%';
+    }, 50);
+    setTimeout(() => { dedo.classList.remove('toca'); void dedo.offsetWidth; dedo.classList.add('toca'); b.style.filter = 'brightness(1.25)'; }, 900);
+    setTimeout(() => { b.style.filter = ''; }, 1400);
+  }
+
+  function cargar(){
+    let p = 0; clearInterval(cargaId);
+    cargaId = setInterval(() => {
+      p = Math.min(100, p + 4);
+      $('carga').style.width = p + '%';
+      $('pct').textContent = p < 100 ? 'Bajando… ' + p + '%' : 'Instalando…';
+      if (p >= 100) clearInterval(cargaId);
+    }, 100);
+  }
+
+  function mostrar(i){
+    n = i;
+    escenas.forEach((e, k) => e.classList.toggle('ver', k === i));
+    puntos.forEach((p, k) => p.classList.toggle('ya', k <= i));
+    texto.innerHTML = pasos[i].t;
+    dedo.style.opacity = 0;
+    $('carga').style.width = '0%'; $('pct').textContent = 'Bajando… 0%';
+    if (pasos[i].toca) setTimeout(() => tocar(pasos[i].toca), 450);
+    if (pasos[i].carga) cargar();
+    clearTimeout(timer);
+    if (!pausado) timer = setTimeout(() => mostrar((n + 1) % pasos.length), pasos[i].dura);
+  }
+
+  function pausar(){
+    pausado = !pausado;
+    $('pausa').textContent = pausado ? 'Seguir' : 'Pausar';
+    $('pausa').setAttribute('aria-pressed', pausado);
+    clearTimeout(timer);
+    if (!pausado) mostrar((n + 1) % pasos.length);
+  }
+
+  celu.addEventListener('click', pausar);
+  $('pausa').addEventListener('click', pausar);
+  $('grabar').addEventListener('click', e => { e.stopPropagation(); document.body.classList.add('limpio'); pausado = false; $('pausa').textContent = 'Pausar'; mostrar(0); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') document.body.classList.remove('limpio'); });
+  // En modo grabar, tocar fuera del celu vuelve a la página
+  document.querySelector('.zona').addEventListener('click', e => { if (document.body.classList.contains('limpio') && !celu.contains(e.target)) document.body.classList.remove('limpio'); });
+
+  mostrar(0);
+
+  // Código QR para abrir la tienda desde la compu
+  try {
+    new QRCode($('qr'), {text:'https://play.google.com/store/apps/details?id=com.alannasoft.pikivoley', width:148, height:148, correctLevel: QRCode.CorrectLevel.M});
+  } catch (e) {
+    $('qr').closest('.qr').style.display = 'none';
+  }
+}
+</script>
+</body>
+</html>
